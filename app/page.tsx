@@ -1,53 +1,45 @@
 'use client';
 
 import React, { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from '@/components/sections/Navbar';
 import HeroSection from '@/components/sections/HeroSection';
-import MetricsRibbon from '@/components/sections/MetricsRibbon';
 import ProjectsSection from '@/components/sections/ProjectsSection';
-import ArchitecturePlayground from '@/components/sections/ArchitecturePlayground';
-import SkillsSection from '@/components/sections/SkillsSection';
+import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
+import SkillsSection from '@/components/sections/SkillsSection';
+import CredentialsSection from '@/components/sections/CredentialsSection';
 import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/sections/Footer';
 import CvPreviewModal from '@/components/ui/CvPreviewModal';
+import { ScrollProgressBar } from '@/components/ui/MotionPrimitives';
 
 export default function Home() {
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   return (
-    <main className="relative flex-1 flex flex-col w-full overflow-hidden">
-      <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
-      
-      {/* Bespoke Hero Section */}
-      <HeroSection onOpenCvModal={() => setIsCvModalOpen(true)} />
-      
-      {/* Verified Engineering Metrics */}
-      <MetricsRibbon />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-paper text-ink">
+        <ScrollProgressBar />
+        <Navbar onOpenCvModal={() => setIsCvModalOpen(true)} />
 
-      {/* Production Case Studies */}
-      <ProjectsSection />
+        <main id="main-content" className="flex-1">
+          <HeroSection onOpenCvModal={() => setIsCvModalOpen(true)} />
+          <ProjectsSection />
+          <AboutSection />
+          <ExperienceSection />
+          <SkillsSection />
+          <CredentialsSection />
+          <ContactSection />
+        </main>
 
-      {/* Interactive System Architecture & Code Inspector */}
-      <ArchitecturePlayground />
+        <Footer />
 
-      {/* Production Skills & Competencies */}
-      <SkillsSection />
-
-      {/* Engineering Trajectory: Industry & University */}
-      <ExperienceSection />
-
-      {/* Direct Contact Channel */}
-      <ContactSection />
-
-      {/* Footer */}
-      <Footer />
-
-      {/* In-Browser PDF Resume / CV Viewer */}
-      <CvPreviewModal
-        isOpen={isCvModalOpen}
-        onClose={() => setIsCvModalOpen(false)}
-      />
-    </main>
+        <CvPreviewModal
+          isOpen={isCvModalOpen}
+          onClose={() => setIsCvModalOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import NoiseOverlay from '@/components/ui/NoiseOverlay';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -15,49 +22,55 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_URL = 'https://roshangowda.vercel.app';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://roshangowda.dev'),
-  title: 'Roshan Gowda RM | Software Engineer — Backend, DevOps & AI Systems',
+  metadataBase: new URL(SITE_URL),
+  title: 'Roshan Gowda RM — Software Engineer',
   description:
-    'Portfolio of Roshan Gowda RM — Software Engineer specializing in high-throughput Python/FastAPI backends, production Docker & Kubernetes DevOps, and applied AI/RAG architectures.',
+    'Portfolio of Roshan Gowda RM — Computer Science undergraduate at Malnad College of Engineering (2027) building backend systems, full-stack web applications, applied AI/RAG workflows, and cloud DevOps pipelines.',
   keywords: [
     'Roshan Gowda RM',
     'Roshan Gowda',
     'Software Engineer',
     'Backend Engineer',
     'Full-Stack Developer',
-    'DevOps Engineer',
+    'DevOps',
     'FastAPI',
+    'React',
+    'Next.js',
     'Docker',
     'Kubernetes',
-    'FAISS',
     'RAG',
     'Malnad College of Engineering',
   ],
   authors: [{ name: 'Roshan Gowda RM', url: 'https://github.com/RoshanGowdaR' }],
   creator: 'Roshan Gowda RM',
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-    title: 'Roshan Gowda RM | Software Engineer Portfolio',
+    title: 'Roshan Gowda RM — Software Engineer',
     description:
-      'Engineering high-throughput backends, resilient cloud systems, and applied AI products.',
-    url: 'https://roshangowda.dev',
-    siteName: 'Roshan Gowda RM Portfolio',
+      'Building software that turns ideas into real-world systems. Backend engineering, full-stack development, AI/RAG, and cloud infrastructure.',
+    url: SITE_URL,
+    siteName: 'Roshan Gowda RM',
     images: [
       {
         url: '/profile.jpg',
         width: 800,
         height: 800,
-        alt: 'Roshan Gowda RM',
+        alt: 'Portrait of Roshan Gowda RM',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Roshan Gowda RM | Software Engineer',
+    title: 'Roshan Gowda RM — Software Engineer',
     description:
-      'Engineering high-throughput backends, resilient cloud systems, and applied AI products.',
+      'Backend engineering, full-stack development, applied AI/RAG, and cloud infrastructure.',
     images: ['/profile.jpg'],
   },
   icons: {
@@ -67,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05070c',
+  themeColor: '#F5F2EB',
   width: 'device-width',
   initialScale: 1,
 };
@@ -78,19 +91,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} font-sans bg-[#05070c] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-white`}>
-        {/* Ambient Aurora Orbs */}
-        <div className="ambient-aurora" aria-hidden="true">
-          <div className="aurora-orb aurora-orb-1" />
-          <div className="aurora-orb aurora-orb-2" />
-          <div className="aurora-orb aurora-orb-3" />
-        </div>
-        <div className="bg-tech-grid" aria-hidden="true" />
-        <NoiseOverlay />
-        <div className="relative flex min-h-screen flex-col z-10">
-          {children}
-        </div>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans bg-paper text-ink min-h-screen antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
+        {children}
       </body>
     </html>
   );

@@ -1,19 +1,44 @@
-export interface Project {
+export type ProjectStatus = 'Ongoing' | 'Completed' | 'Hackathon Winner';
+
+export interface ProjectCaseStudy {
   id: string;
+  index: string;
   title: string;
+  shortTitle?: string;
   subtitle: string;
-  category: 'AI / RAG' | 'Machine Learning' | 'Full-Stack' | 'Cloud & DevOps';
-  description: string;
-  problemStatement: string;
+  status: ProjectStatus;
+  category: 'Voice & AI' | 'Full-Stack' | 'AI / RAG' | 'Machine Learning' | 'Cloud & DevOps';
+  summary: string;
+  problem: string;
+  whatWasBuilt: string;
   architectureFlow: string[];
-  points: string[];
-  tags: string[];
+  features: string[];
+  engineeringDecisions: string[];
+  techStack: string[];
   github?: string;
   demo?: string;
-  featured: boolean;
   award?: string;
-  stats?: { label: string; value: string }[];
-  engineeringDecisions?: string[];
+  featured: boolean;
+  /** Note displayed transparently when a repository could not be inspected live */
+  verificationNote?: string;
+  /** Structured schematic data faithfully derived from verified docs/implementation */
+  visualSchema:
+    | {
+        kind: 'nudisetu';
+      }
+    | {
+        kind: 'ipms';
+      }
+    | {
+        kind: 'krishimitra';
+      }
+    | {
+        kind: 'studybuddy';
+      }
+    | {
+        kind: 'generic';
+        nodes: { label: string; detail: string }[];
+      };
 }
 
 export interface CertificateItem {
@@ -21,487 +46,642 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   date: string;
-  category: 'AWS' | 'Hackathons' | 'Research';
+  category: 'AWS' | 'Hackathons' | 'Internship & Workshops';
   fileUrl: string;
   badge: string;
+  certificateId?: string;
   description: string;
 }
 
-export type Achievement = CertificateItem & {
-  organization?: string;
-  type?: string;
-  verificationLink?: string;
-  certificatePdf?: string;
-  featured?: boolean;
-};
-
-export interface SkillCategory {
+export interface HonorItem {
+  id: string;
+  label: string;
   title: string;
-  iconName: string;
+  organization: string;
+  date: string;
   description: string;
-  skills: { name: string; tier: 'Core Stack' | 'Familiar'; note?: string }[];
 }
 
-export interface Experience {
+export interface SkillGroup {
+  index: string;
+  category: string;
+  summary: string;
+  items: { name: string; context?: string }[];
+}
+
+export interface ExperienceItem {
   role: string;
   company: string;
   location: string;
   period: string;
   type: string;
-  description: string;
-  bullets: string[];
-  tech: string[];
-  keyMetrics?: string[];
+  summary: string;
+  responsibilities: string[];
+  technologies: string[];
+  certificateUrl?: string;
 }
 
 export const PERSONAL_INFO = {
-  name: "Roshan Gowda RM",
-  shortName: "Roshan Gowda",
-  title: "Software Engineer",
-  subtitle: "Software Engineer — Backend & Full-Stack | Cloud & AI",
-  hook: "Building full-stack systems, RAG retrieval pipelines, and DevOps infrastructure that ship under strict deadlines.",
-  bio: "Final-year B.E. Computer Science student at Malnad College of Engineering, Hassan (CGPA 8.37, expected 2027). Full-stack engineer across Python/FastAPI backends and React/Next.js frontends, with a completed DevOps internship (Docker, CI/CD, Kubernetes) and hands-on AI/LLM project experience (RAG, LangChain, vector search) as a supporting strength. Comfortable picking up unfamiliar systems fast and shipping working software under deadline pressure — including a 1st-place finish at a 24-hour hackathon.",
-  email: "gowdaroshan49@gmail.com",
-  phone: "+91 6362943649",
-  location: "Hassan, Karnataka, India",
-  education: {
-    degree: "Bachelor of Engineering (B.E.) in Computer Science & Engineering",
-    college: "Malnad College of Engineering, Hassan",
-    cgpa: "8.37",
-    period: "2023 – 2027",
-    coursework: ["Data Structures & Algorithms", "Operating Systems", "Computer Networks", "Database Management", "Cloud Computing", "Machine Learning"],
-  },
+  name: 'Roshan Gowda RM',
+  shortName: 'Roshan Gowda',
+  role: 'Software Engineer',
+  roleLine: 'Software Engineer · Computer Science Undergraduate',
+  headlineLead: 'Building software that turns',
+  headlineAccent: 'ideas',
+  headlineTail: 'into real-world solutions.',
+  location: 'Hassan, Karnataka, India',
+  email: 'gowdaroshan49@gmail.com',
+  phone: '+91 6362943649',
+  siteUrl: 'https://roshangowda.vercel.app',
+  resumeUrl: '/Roshan_Gowda_SDE_CV.pdf',
+  avatarUrl: '/profile.jpg',
   socials: {
-    github: "https://github.com/RoshanGowdaR",
-    linkedin: "https://linkedin.com/in/roshan-gowda-rm",
-    email: "mailto:gowdaroshan49@gmail.com",
-    whatsapp: "https://wa.me/916362943649",
+    github: 'https://github.com/RoshanGowdaR',
+    linkedin: 'https://www.linkedin.com/in/roshan-gowda-r-m-7222a537b',
+    email: 'mailto:gowdaroshan49@gmail.com',
   },
-  resumeUrl: "/Roshan_Gowda_SDE_CV.pdf",
-  avatarUrl: "/profile.jpg",
-  recruiterSnapshot: {
-    targetRoles: ["Software Engineer (SDE I)", "Backend Engineer", "Full-Stack Developer", "DevOps / Cloud Engineer"],
-    availability: "Available for Immediate Joining & 2027 Full-Time Roles",
-    workPreferences: "Bangalore • Remote • Open to Relocation",
+  heroIntro:
+    'Final-year B.E. Computer Science & Engineering student at Malnad College of Engineering, Hassan (Class of 2027, CGPA 8.37/10). Completed a DevOps internship at Crystallize Technologies, with hands-on focus across backend engineering, full-stack web applications, AI/ML & generative AI workflows, and cloud infrastructure.',
+  focusAreas: [
+    { index: '01', label: 'Backend Engineering', detail: 'FastAPI, Node.js, REST APIs' },
+    { index: '02', label: 'Full-Stack Development', detail: 'React, Next.js, TypeScript' },
+    { index: '03', label: 'AI / ML & GenAI', detail: 'RAG, LangChain, FAISS, LLMs' },
+    { index: '04', label: 'Cloud & DevOps', detail: 'AWS, Docker, Kubernetes, CI/CD' },
+  ],
+  education: {
+    degree: 'Bachelor of Engineering (B.E.) in Computer Science & Engineering',
+    institution: 'Malnad College of Engineering, Hassan',
+    period: '2023 – Expected 2027',
+    cgpa: '8.37 / 10',
+    location: 'Hassan, Karnataka, India',
+    coursework: [
+      'Data Structures & Algorithms',
+      'Operating Systems',
+      'Database Management Systems',
+      'Computer Networks',
+      'Cloud Computing',
+      'Machine Learning',
+    ],
   },
+  spokenLanguages: ['English', 'Kannada', 'Hindi'],
 };
 
+export const ABOUT_NARRATIVE = {
+  headlineLead: 'Learning fast, building cleanly, and',
+  headlineAccent: 'shipping',
+  headlineTail: 'what actually works.',
+  paragraphs: [
+    'I am a Computer Science undergraduate at Malnad College of Engineering, Hassan, graduating in 2027 with a CGPA of 8.37/10. Most of my time goes into building software end to end — designing APIs, structuring relational databases, wiring up reliable user interfaces, and figuring out how to deploy the whole stack cleanly.',
+    'My work leans strongly toward backend engineering and full-stack development, supported by a completed DevOps internship at Crystallize Technologies where I worked with Docker, Jenkins, Kubernetes, and Git workflows. Alongside core web systems, I build applied AI products using retrieval-augmented generation (RAG), vector search, and speech-driven interfaces where they solve a concrete user problem.',
+    'I prefer reading documentation closely, breaking unfamiliar systems into small testable pieces, and delivering working software on schedule — whether that means a full placement automation platform with row-level database security or taking a RAG voice assistant from idea to working demo inside a 24-hour hackathon.',
+  ],
+};
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    role: 'DevOps Intern',
+    company: 'Crystallize Technologies',
+    location: 'Hassan, Karnataka, India',
+    period: 'Jan 2024 – Apr 2024',
+    type: 'Internship',
+    summary:
+      'Completed a four-month engineering internship focused on containerization, CI/CD pipeline workflows, Kubernetes basics, and collaborative deployment practices.',
+    responsibilities: [
+      'Deployed and maintained containerized applications using Docker.',
+      'Built and worked on CI/CD pipelines integrating Jenkins with GitHub.',
+      'Worked hands-on with Kubernetes orchestration, Pods, and container management.',
+      'Used Git-based version control workflows and helped troubleshoot deployment issues within a collaborative engineering team.',
+    ],
+    technologies: ['Docker', 'Kubernetes', 'Jenkins', 'Git', 'GitHub', 'CI/CD'],
+    certificateUrl: '/certificates/devops.pdf',
+  },
+];
+
+export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
+  {
+    id: 'nudisetu',
+    index: '01',
+    title: 'NudiSetu',
+    subtitle: 'Ongoing Voice-Focused Memory Companion',
+    status: 'Ongoing',
+    category: 'Voice & AI',
+    summary:
+      'An ongoing voice-focused memory companion project currently under active development.',
+    problem:
+      'Designed around a voice-first interaction model for a personal memory companion experience, prioritizing natural spoken workflows over heavy text entry.',
+    whatWasBuilt:
+      'Currently in active development in its public repository. Because the live GitHub source could not be inspected during this portfolio build, specific completed modules are intentionally not listed here to keep this portfolio strictly accurate.',
+    architectureFlow: ['Voice-First Concept', 'Active Development', 'Repository on GitHub'],
+    features: [
+      'Ongoing build focused on voice-first memory companion workflows.',
+      'Source repository maintained publicly on GitHub under RoshanGowdaR/NudiSetu.',
+    ],
+    engineeringDecisions: [
+      'Intentionally scoped honestly as an ongoing project without claiming unverified or planned capabilities as shipped features.',
+    ],
+    techStack: ['In Active Development'],
+    github: 'https://github.com/RoshanGowdaR/NudiSetu',
+    featured: true,
+    verificationNote:
+      'GitHub connectivity timed out during this audit, so implementation details beyond the confirmed project brief ("ongoing voice-focused memory companion") have not been claimed.',
+    visualSchema: { kind: 'nudisetu' },
+  },
+  {
+    id: 'ipms-elite',
+    index: '02',
+    title: 'Intelligent Placement Management System',
+    shortTitle: 'IPMS Elite',
+    subtitle: 'Role-Based Campus Placement, Eligibility & On-Device Proctoring Platform',
+    status: 'Completed',
+    category: 'Full-Stack',
+    summary:
+      'Full-stack, single-tenant placement platform unifying student onboarding, AI vision marks-card verification, live company eligibility matching, proctored assessments with in-browser COCO-SSD detection, AI feedback, and auditable admin reporting.',
+    problem:
+      'Campus placement cells rely on fragmented spreadsheets, email threads, and unproctored forms — leaving eligibility checks manual and error-prone, assessment integrity weak, and false-positive proctoring flags impossible to inspect or reverse.',
+    whatWasBuilt:
+      'Two role-guarded portals (Student & Admin) backed by Supabase PostgreSQL with Row Level Security across 10 tables, 10 Deno Edge Functions, private signed-URL storage buckets, real-time notifications, transactional email via Resend, and a Vitest unit test suite covering anti-cheat, eligibility, scoring, session timeouts, and route guards.',
+    architectureFlow: [
+      'React 18 + Vite + TS',
+      'Supabase Auth & RLS (10 Tables)',
+      'TensorFlow.js COCO-SSD (In-Browser)',
+      '10 Deno Edge Functions',
+      'Gemini 2.5 Flash + Resend',
+    ],
+    features: [
+      'On-device webcam proctoring (TensorFlow.js COCO-SSD) detecting unauthorized gadgets locally — zero video leaves the student’s browser.',
+      'Per-test tunable proctor settings (confidence threshold 0.3–0.9, consecutive-frame count 1–5, grace period, allowlist, and second-offense policy).',
+      'AI vision marks-card verification (verify-markscard) matching name and USN against the student profile and deriving CGPA from verified SGPAs.',
+      'Live eligibility engine checking CGPA, allowed branches, max backlogs, required skills, and semester rules without stale cached flags.',
+      'Three-mode test authoring (manual, AI-generated via Gemini 2.5 Flash, PDF extraction) plus a separate randomized retake question pool.',
+      'Admin forensic Reports with effective proctor_config snapshots, event timelines, "Mark as false positive" allowlist updates, CSV exports, and audit_logs.',
+      'Weighted leaderboard shortlisting formula: Test Score (40%) + CGPA (30%) + Improvement (30%), backed by Recharts analytics.',
+      'Mandatory TOTP 2FA on both password and Google OAuth admin sign-in, plus expiring admin invite tokens and OTP password reset.',
+    ],
+    engineeringDecisions: [
+      'Stored roles in a dedicated user_roles table with a SECURITY DEFINER has_role() helper inside RLS policies to prevent recursive lookups and privilege escalation.',
+      'Ran COCO-SSD locally with a consecutiveHitsRef counter rather than streaming video to a server, preserving student privacy and reducing false positives.',
+      'Separated student sessions (tab-lifecycle scoped) from admin sessions (1-hour idle timeout) to reduce shared-device exposure.',
+    ],
+    techStack: [
+      'React 18',
+      'TypeScript',
+      'Vite 5',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Supabase',
+      'PostgreSQL + RLS',
+      'Deno Edge Functions',
+      'TensorFlow.js',
+      'COCO-SSD',
+      'Gemini 2.5 Flash',
+      'Recharts',
+      'Resend',
+      'Vitest',
+      'Vercel',
+    ],
+    github: 'https://github.com/RoshanGowdaR/Intelligent-Placement-Management-System',
+    demo: 'https://intelligent-placement-management-sy.vercel.app/',
+    featured: true,
+    visualSchema: { kind: 'ipms' },
+  },
+  {
+    id: 'krishimitra',
+    index: '03',
+    title: 'KrishiMitra',
+    subtitle: 'Multilingual Voice-First Smart Agriculture Assistant',
+    status: 'Completed',
+    category: 'Voice & AI',
+    summary:
+      'Full-stack multilingual chatbot enabling farmers to get crop-disease and agriculture guidance through browser-based speech-to-text and text-to-speech interaction.',
+    problem:
+      'Text-heavy agricultural apps create literacy and usability barriers for farmers who need fast, conversational crop-disease and farming guidance in their preferred language.',
+    whatWasBuilt:
+      'An end-to-end React frontend and Python FastAPI backend integrated with Groq LLM APIs, Supabase persistence, and browser speech APIs (STT/TTS) for conversational voice consultations.',
+    architectureFlow: [
+      'Browser Speech (STT)',
+      'React Frontend',
+      'FastAPI Backend',
+      'Groq LLM APIs',
+      'Supabase + Voice TTS',
+    ],
+    features: [
+      'Multilingual conversational chatbot for crop-disease and agriculture guidance.',
+      'Browser-based speech-to-text and text-to-speech interaction pipelines.',
+      'FastAPI backend orchestrating Groq LLM APIs with Supabase data storage.',
+    ],
+    engineeringDecisions: [
+      'Built on browser-native speech APIs to keep voice interaction lightweight and accessible across devices without complex client installs.',
+      'Decoupled the LLM orchestration behind a FastAPI REST layer to keep prompts, storage, and API credentials server-side.',
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'Groq API', 'Supabase', 'Voice APIs (STT/TTS)'],
+    github: 'https://github.com/RoshanGowdaR/KrishiMitra',
+    featured: true,
+    visualSchema: { kind: 'krishimitra' },
+  },
+  {
+    id: 'studybuddy',
+    index: '04',
+    title: 'StudyBuddy',
+    subtitle: 'Real-Time AI RAG Learning Companion',
+    status: 'Hackathon Winner',
+    category: 'AI / RAG',
+    summary:
+      'Full-stack RAG learning ecosystem allowing students to query their own study materials directly with hands-free voice interaction — built and shipped in 24 hours to win 1st Place at NeuroNex 2026.',
+    problem:
+      'Generic search and general-purpose chat models return broad answers that are not grounded in a student’s own syllabus, lecture notes, or textbooks.',
+    whatWasBuilt:
+      'A complete React frontend and Python FastAPI backend featuring a custom document retrieval pipeline (chunking, embeddings, FAISS vector search), self-built REST APIs, Supabase storage, Groq LLM inference, and real-time speech-to-text/text-to-speech playback.',
+    architectureFlow: [
+      'Study Material Upload',
+      'Chunking & Embeddings',
+      'FAISS Vector Search',
+      'FastAPI REST API',
+      'Groq LLM + Voice STT/TTS',
+    ],
+    features: [
+      'End-to-end RAG retrieval pipeline (chunking, embeddings, FAISS vector search) exposed via self-built FastAPI REST APIs.',
+      'Real-time speech-to-text and text-to-speech for hands-free study conversations.',
+      'Debugged cross-browser audio playback quirks to deliver reliable live demos under hackathon conditions.',
+      'Shipped end-to-end inside a 24-hour window, winning 1st Place at the NeuroNex 2026 Inter-College Hackathon.',
+    ],
+    engineeringDecisions: [
+      'Selected FAISS local vector search to keep the retrieval stack self-contained and fast to deploy within a 24-hour hackathon constraint.',
+      'Paired FastAPI REST endpoints with Groq LLM APIs to reduce response wait times during voice-driven back-and-forth sessions.',
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'LangChain', 'FAISS', 'Groq API', 'Supabase', 'REST APIs'],
+    github: 'https://github.com/RoshanGowdaR/Real-Time-AI-Learning-Companion',
+    award: '1st Place — NeuroNex 2026 Hackathon',
+    featured: true,
+    visualSchema: { kind: 'studybuddy' },
+  },
+];
+
+export const ADDITIONAL_PROJECTS: ProjectCaseStudy[] = [
+  {
+    id: 'ophelia-ai',
+    index: '05',
+    title: 'Ophelia AI',
+    subtitle: 'AI-Powered Artisan Marketplace & Live Auction Platform',
+    status: 'Completed',
+    category: 'Full-Stack',
+    summary:
+      'Full-stack marketplace connecting traditional artisans with buyers worldwide, combining multi-role JWT access, real-time auctions, AI market trend analytics, and a LLaMA 3.3 70B assistant.',
+    problem:
+      'Traditional craftspeople often lack direct global reach, pricing insights, and structured online auction tools to sell handcrafted goods fairly.',
+    whatWasBuilt:
+      'A React 18 (Vite) frontend paired with a Python FastAPI backend, Supabase PostgreSQL and Storage, Google OAuth, Groq LLaMA 3.3 70B with backup key fallback, Recharts market analytics, and Resend transactional emails for auction lifecycle updates.',
+    architectureFlow: ['React 18 + Vite', 'FastAPI + JWT RBAC', 'Supabase DB & Storage', 'Groq (LLaMA 3.3 70B)', 'Resend Email'],
+    features: [
+      'Role-based access for Buyers, Artisans, and Admins with email/password auth and Google OAuth via Supabase.',
+      'Auction workflow: artisan request submission, admin approval & scheduling, live bidding, and winner tracking with email alerts.',
+      'Ophelia Chatbot, market trend analytics, and artisan recommendations powered by Groq with automatic backup API key fallback.',
+      'English and Kannada interface support with drag-and-drop multi-image uploads.',
+    ],
+    engineeringDecisions: [
+      'Added automatic Groq backup key switching to protect AI endpoints against rate limits or single-key interruptions.',
+      'Supported Demo / Cash-on-Delivery mode alongside Razorpay integration for reliable live demonstrations.',
+    ],
+    techStack: ['React 18', 'Vite', 'Tailwind CSS', 'FastAPI', 'Python', 'Supabase', 'Groq API', 'LLaMA 3.3 70B', 'JWT', 'Resend'],
+    github: 'https://github.com/RoshanGowdaR/ophelia-unbound-ai',
+    demo: 'https://ophelia-unbound-ai.vercel.app/',
+    featured: false,
+    visualSchema: {
+      kind: 'generic',
+      nodes: [
+        { label: 'Frontend', detail: 'React 18 + Tailwind + Recharts' },
+        { label: 'API Layer', detail: 'FastAPI + JWT RBAC' },
+        { label: 'Data & Files', detail: 'Supabase Postgres & Storage' },
+        { label: 'AI Engine', detail: 'Groq LLaMA 3.3 70B' },
+      ],
+    },
+  },
+  {
+    id: 'redrob-ranker',
+    index: '06',
+    title: 'Redrob Candidate Ranking System',
+    subtitle: 'Semantic Candidate Screening & Ranking Pipeline',
+    status: 'Completed',
+    category: 'Machine Learning',
+    summary:
+      'Automated scoring engine evaluating candidate pools against 7 structured job-description requirements using semantic embeddings, activity signals, and rule-based disqualifiers.',
+    problem:
+      'Manual resume screening is slow, and pure keyword matching misses relevant candidate profiles while failing to enforce hard job disqualifiers.',
+    whatWasBuilt:
+      'A Python precomputation pipeline, CLI ranking engine, and interactive Streamlit dashboard using Sentence-Transformers (all-MiniLM-L6-v2), scikit-learn, and Pandas — returning the top 100 ranked candidates in ~64 seconds on CPU.',
+    architectureFlow: ['Candidate Dataset', 'all-MiniLM-L6-v2 Embeddings', '7-Criteria Scoring & Disqualifiers', 'CLI & Streamlit UI'],
+    features: [
+      'Evaluates candidates against 7 structured job-description requirements using semantic similarity and activity signals.',
+      'Enforces rule-based disqualifiers alongside dense embedding scores.',
+      'Ships both a CLI ranking engine and an interactive Streamlit dashboard.',
+      'Processes a candidate dataset and outputs the top 100 ranked candidates in ~64 seconds on CPU.',
+    ],
+    engineeringDecisions: [
+      'Separated embedding precomputation from interactive ranking so CPU screening remains predictable and fast without requiring a GPU.',
+    ],
+    techStack: ['Python', 'Sentence-Transformers', 'all-MiniLM-L6-v2', 'scikit-learn', 'Pandas', 'Streamlit'],
+    github: 'https://github.com/RoshanGowdaR/redrob-ranker',
+    featured: false,
+    visualSchema: {
+      kind: 'generic',
+      nodes: [
+        { label: 'Ingest', detail: 'Candidate dataset + 7 JD rules' },
+        { label: 'Embed', detail: 'all-MiniLM-L6-v2 on CPU' },
+        { label: 'Score', detail: 'Semantic + activity + disqualifiers' },
+        { label: 'Output', detail: 'Top 100 in ~64s (CLI / Streamlit)' },
+      ],
+    },
+  },
+  {
+    id: 'smart-notification-prioritizer',
+    index: '07',
+    title: 'Smart Notification Prioritizer',
+    subtitle: 'Notification Triage, WhatsApp Dispatch & CI Testing',
+    status: 'Completed',
+    category: 'Cloud & DevOps',
+    summary:
+      'Full-stack notification prioritization dashboard with automated WhatsApp delivery via Twilio webhook and a GitHub Actions CI workflow running Pytest coverage.',
+    problem:
+      'Important notifications get buried under low-priority alerts when there is no automated triage or direct escalation channel.',
+    whatWasBuilt:
+      'A FastAPI backend and React (Vite) dashboard built for a hackathon, integrating Twilio WhatsApp webhooks plus a GitHub Actions CI workflow running a Pytest suite for notification-sync and filtering logic.',
+    architectureFlow: ['FastAPI Backend', 'Sync & Filtering Engine', 'Twilio WhatsApp Webhook', 'GitHub Actions + Pytest'],
+    features: [
+      'Notification triage backend in FastAPI paired with a React (Vite) monitoring dashboard.',
+      'Automated WhatsApp message delivery via Twilio webhook integration.',
+      'GitHub Actions CI workflow executing Pytest backend tests covering notification-sync and filtering logic.',
+    ],
+    engineeringDecisions: [
+      'Automated filtering and sync tests in GitHub Actions so core prioritization rules stay verified on every change.',
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'Vite', 'Twilio API', 'GitHub Actions', 'Pytest'],
+    github: 'https://github.com/RoshanGowdaR/Smart_Notification_Prioritizer',
+    featured: false,
+    visualSchema: {
+      kind: 'generic',
+      nodes: [
+        { label: 'Ingest', detail: 'FastAPI notification API' },
+        { label: 'Filter', detail: 'Priority sync & filtering rules' },
+        { label: 'Dispatch', detail: 'Twilio WhatsApp webhook' },
+        { label: 'CI Gate', detail: 'GitHub Actions + Pytest' },
+      ],
+    },
+  },
+  {
+    id: 'buildflow-erp',
+    index: '08',
+    title: 'BuildFlow ERP',
+    subtitle: 'Construction Management ERP Interface',
+    status: 'Completed',
+    category: 'Full-Stack',
+    summary:
+      'Modular construction ERP covering project tracking, client management, material inventory, cost/BOQ estimation, finance, reports, and calendar workflows.',
+    problem:
+      'Construction teams often coordinate projects, materials, BOQ estimates, and expenses across disconnected spreadsheets.',
+    whatWasBuilt:
+      'A Next.js 14 (React + TypeScript) multi-module dashboard using Tailwind CSS, Zustand, React Hook Form + Zod, ApexCharts, and Three.js / React Three Fiber visuals, architected to pair with a Laravel 11 / MySQL backend and Docker deployment.',
+    architectureFlow: ['Next.js 14 + TS', 'Zustand + Zod', 'ApexCharts + R3F', 'Laravel 11 / MySQL API', 'Docker'],
+    features: [
+      '10 core ERP views: Dashboard, Projects, Clients, Estimation/BOQ, Materials, Purchase, Finance, Reports, Calendar, and Settings.',
+      'State management via Zustand with React Hook Form and Zod validation.',
+      'Container-ready structure with Docker configuration and Laravel 11 REST API integration layer.',
+    ],
+    engineeringDecisions: [
+      'Organized each business module cleanly under Next.js App Router segments for maintainable navigation and code splitting.',
+    ],
+    techStack: ['Next.js 14', 'React', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Three.js', 'ApexCharts', 'Laravel 11', 'MySQL', 'Docker'],
+    github: 'https://github.com/RoshanGowdaR/trackzo',
+    featured: false,
+    visualSchema: {
+      kind: 'generic',
+      nodes: [
+        { label: 'UI Shell', detail: 'Next.js 14 + TypeScript + Tailwind' },
+        { label: 'State & Forms', detail: 'Zustand + React Hook Form + Zod' },
+        { label: 'Visuals', detail: 'ApexCharts + React Three Fiber' },
+        { label: 'API Layer', detail: 'Laravel 11 + MySQL + Docker' },
+      ],
+    },
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    index: '01',
+    category: 'Programming Languages',
+    summary: 'Languages used across backend APIs, web apps, data pipelines, and coursework.',
+    items: [
+      { name: 'Python', context: 'FastAPI, AI/RAG, ML pipelines' },
+      { name: 'JavaScript', context: 'ES6+, React, Node.js' },
+      { name: 'TypeScript', context: 'Next.js, IPMS Elite' },
+      { name: 'Java', context: 'Core language & OOP' },
+      { name: 'SQL', context: 'PostgreSQL, RLS, schemas' },
+    ],
+  },
+  {
+    index: '02',
+    category: 'Frontend Development',
+    summary: 'Responsive, component-driven interfaces and modern React applications.',
+    items: [
+      { name: 'React.js', context: 'SPA, hooks, Vite' },
+      { name: 'Next.js', context: 'App Router (familiar)' },
+      { name: 'HTML & CSS', context: 'Semantic markup & layouts' },
+      { name: 'Tailwind CSS', context: 'Design systems & responsive UI' },
+      { name: 'Framer Motion', context: 'UI transitions' },
+    ],
+  },
+  {
+    index: '03',
+    category: 'Backend Engineering',
+    summary: 'REST APIs, authentication flows, webhooks, and backend orchestration.',
+    items: [
+      { name: 'FastAPI', context: 'Primary Python API framework' },
+      { name: 'Node.js', context: 'Runtime & APIs' },
+      { name: 'Express.js', context: 'REST routing & middleware' },
+      { name: 'REST API Design', context: 'Auth, validation, integration' },
+      { name: 'Supabase Edge Functions', context: 'Deno serverless functions' },
+    ],
+  },
+  {
+    index: '04',
+    category: 'Databases',
+    summary: 'Relational, document, serverless, and vector storage systems.',
+    items: [
+      { name: 'PostgreSQL', context: 'Supabase & NeonDB' },
+      { name: 'Supabase', context: 'Auth, RLS, Realtime, Storage' },
+      { name: 'MongoDB', context: 'Document database' },
+      { name: 'Firebase', context: 'BaaS & auth' },
+      { name: 'FAISS', context: 'Vector similarity index' },
+    ],
+  },
+  {
+    index: '05',
+    category: 'Cloud & DevOps',
+    summary: 'Containers, pipelines, version control, and cloud fundamentals.',
+    items: [
+      { name: 'AWS', context: 'Cloud Essentials, S3, EC2, CLI' },
+      { name: 'GCP', context: 'Listed in resume & Gen AI Academy' },
+      { name: 'Docker', context: 'Containerization & deployment' },
+      { name: 'Kubernetes', context: 'Pods & cluster orchestration' },
+      { name: 'Jenkins', context: 'CI/CD pipelines' },
+      { name: 'GitHub Actions', context: 'CI workflows & Pytest' },
+      { name: 'Linux', context: 'CLI & environment tooling' },
+      { name: 'Git & GitHub', context: 'Version control & collaboration' },
+    ],
+  },
+  {
+    index: '06',
+    category: 'AI & Machine Learning',
+    summary: 'Applied LLM integration, retrieval workflows, embeddings, and browser ML.',
+    items: [
+      { name: 'RAG', context: 'Chunking & grounded retrieval' },
+      { name: 'LangChain', context: 'Retrieval & prompt pipelines' },
+      { name: 'FAISS', context: 'Local vector search' },
+      { name: 'Groq LLM APIs', context: 'LLaMA 3.3 70B & low-latency chat' },
+      { name: 'Gemini 2.5 Flash', context: 'Text & vision (IPMS Elite)' },
+      { name: 'Sentence-Transformers', context: 'all-MiniLM-L6-v2 embeddings' },
+      { name: 'TensorFlow.js', context: 'On-device COCO-SSD detection' },
+      { name: 'Prompt Engineering', context: 'Structured JSON & feedback' },
+    ],
+  },
+];
+
+export const HONORS: HonorItem[] = [
+  {
+    id: 'neuronex-2026',
+    label: 'Hackathon Winner',
+    title: '1st Place — NeuroNex 2026 Inter-College Hackathon',
+    organization: 'Dept. of CSE (AI & ML), RIT Hassan',
+    date: '2026',
+    description:
+      'Designed, built, and shipped StudyBuddy (a real-time AI RAG learning companion with voice interaction) end-to-end within a 24-hour hackathon window.',
+  },
+  {
+    id: 'ijsrem-2026',
+    label: 'Research Publication',
+    title: '“AI-Driven Campus Placement Management System”',
+    organization: 'IJSREM Journal — Vol. 10, Issue 5',
+    date: '2026',
+    description:
+      'Published research paper authored by Roshan Gowda RM on automating campus placement workflows, assessment, and candidate eligibility matching.',
+  },
+];
+
 export const CERTIFICATES: CertificateItem[] = [
-  // AWS Certificates
+  // AWS Training & Certification (verified directly from PDFs)
   {
-    id: "aws-foundations",
-    title: "AWS Foundations: Getting Started with Cloud Essentials",
-    issuer: "AWS Training & Certification",
-    date: "August 2026",
-    category: "AWS",
-    fileUrl: "/certificates/AWS Certificates/AWS Foundations Certificate.pdf",
-    badge: "AWS Certified",
-    description: "Core architectural foundations covering compute (EC2, Lambda), IAM security principles, VPC networking, and cloud design.",
+    id: 'aws-ec2',
+    title: 'Introduction to Amazon EC2',
+    issuer: 'AWS Training & Certification',
+    date: 'September 15, 2026',
+    category: 'AWS',
+    fileUrl: '/certificates/AWS Certificates/Introduction to EC2 Instance AWS Certificate.pdf',
+    badge: 'AWS Completion',
+    description: 'Completion certificate covering Amazon EC2 virtual compute instances and core fundamentals.',
   },
   {
-    id: "aws-s3",
-    title: "Introduction to Amazon Simple Storage Service (S3)",
-    issuer: "AWS Training & Certification",
-    date: "August 2026",
-    category: "AWS",
-    fileUrl: "/certificates/AWS Certificates/Introduction to S3 Bucket AWS Certificate.pdf",
-    badge: "AWS S3 Certified",
-    description: "Cloud object storage architecture, bucket policies, lifecycle transitions, encryption, and static web hosting.",
+    id: 'aws-cli',
+    title: 'AWS Command Line Interface (AWS CLI) Getting Started',
+    issuer: 'AWS Training & Certification',
+    date: 'September 01, 2026',
+    category: 'AWS',
+    fileUrl: '/certificates/AWS Certificates/AWS CLI Certificate.pdf',
+    badge: 'AWS Completion',
+    description: 'Completion certificate covering AWS CLI setup, configuration, and command-line workflows.',
   },
   {
-    id: "aws-ec2",
-    title: "Introduction to EC2 Instance AWS",
-    issuer: "AWS Training & Certification",
-    date: "September 2026",
-    category: "AWS",
-    fileUrl: "/certificates/AWS Certificates/Introduction to EC2 Instance AWS Certificate.pdf",
-    badge: "AWS Compute",
-    description: "Virtual server configurations, EBS volumes, security groups, instance lifecycle, and high-availability architecture.",
+    id: 'aws-foundations',
+    title: 'AWS Foundations: Getting Started with the AWS Cloud Essentials',
+    issuer: 'AWS Training & Certification',
+    date: 'August 31, 2026',
+    category: 'AWS',
+    fileUrl: '/certificates/AWS Certificates/AWS Foundations Certificate.pdf',
+    badge: 'AWS Completion',
+    description: 'Completion certificate covering core AWS cloud concepts, services, security, and architecture basics.',
   },
   {
-    id: "aws-cli",
-    title: "AWS Command Line Interface (CLI) Essentials",
-    issuer: "AWS Training & Certification",
-    date: "September 2026",
-    category: "AWS",
-    fileUrl: "/certificates/AWS Certificates/AWS CLI Certificate.pdf",
-    badge: "AWS Automation",
-    description: "Programmatic resource provisioning, IAM profile management, bash scripting, and automated cloud workflows via CLI.",
+    id: 'aws-s3',
+    title: 'Introduction to Amazon Simple Storage Service (S3)',
+    issuer: 'AWS Training & Certification',
+    date: 'August 29, 2026',
+    category: 'AWS',
+    fileUrl: '/certificates/AWS Certificates/Introduction to S3 Bucket AWS Certificate.pdf',
+    badge: 'AWS Completion',
+    description: 'Completion certificate covering Amazon S3 object storage concepts and bucket fundamentals.',
   },
 
-  // Hackathons & Competitions
+  // Hackathons & Competitions (verified directly from PDFs / JPEG)
   {
-    id: "neuronex-hackathon",
-    title: "1st Place Champion — NeuroNex 2026 Hackathon",
-    issuer: "Dept. of CSE (AI & ML), RIT Hassan",
-    date: "2026",
-    category: "Hackathons",
-    fileUrl: "/certificates/appreciation.pdf",
-    badge: "1st Place Winner",
-    description: "Conceived, engineered, and shipped StudyBuddy (RAG Voice AI) end-to-end within 24 hours, beating competitive multi-college developer teams.",
+    id: 'google-cloud-genai-hackathon',
+    title: 'Google Cloud Gen AI Academy APAC 2026 — Cohort 2 Hackathon',
+    issuer: 'Google Cloud · Powered by Hack2skill',
+    date: 'August 31, 2026',
+    category: 'Hackathons',
+    fileUrl: '/certificates/Hackthons Certificates/Google Hackthon Certificate Cohort-2.pdf',
+    badge: 'Participation',
+    certificateId: '2026H2S08GCGENAIAPACC2H-P00723',
+    description: 'Applied Generative AI and Google Cloud technologies to build solutions for real-world challenges.',
   },
   {
-    id: "google-hackathon",
-    title: "Google Hackathon Certificate (Cohort-2)",
-    issuer: "Google Developers Program",
-    date: "September 2026",
-    category: "Hackathons",
-    fileUrl: "/certificates/Hackthons Certificates/Google Hackthon Certificate Cohort-2.pdf",
-    badge: "Google Certified",
-    description: "Completed Google Hackathon Cohort-2 sprint, engineering scalable cloud solutions and modern web architecture.",
+    id: 'adobe-hackathon',
+    title: 'Adobe University Hackathon',
+    issuer: 'Adobe · Hosted on Unstop',
+    date: 'August 09, 2026',
+    category: 'Hackathons',
+    fileUrl: '/certificates/Hackthons Certificates/Adobe Hackthon Certificate.pdf',
+    badge: 'Participation',
+    description: 'Certificate of participation representing Malnad College of Engineering (MCE), Karnataka.',
   },
   {
-    id: "adobe-hackathon",
-    title: "Adobe Hackathon Developer Certificate",
-    issuer: "Adobe Developer Program",
-    date: "September 2026",
-    category: "Hackathons",
-    fileUrl: "/certificates/Hackthons Certificates/Adobe Hackthon Certificate.pdf",
-    badge: "Adobe Hackathon",
-    description: "Built and submitted innovative full-stack digital product experiences under competitive hackathon constraints.",
-  },
-  {
-    id: "national-quiz",
-    title: "India's Biggest QUIZ Tech Certification",
-    issuer: "National Tech Competition",
-    date: "September 2026",
-    category: "Hackathons",
+    id: 'quizoff-2026',
+    title: "QuizOff 2026: India's Biggest AI Quiz",
+    issuer: 'CampusCrew · Hosted on Unstop',
+    date: 'July 19, 2026',
+    category: 'Hackathons',
     fileUrl: "/certificates/Hackthons Certificates/India's Biggest QUIZ Certificate.jpeg",
-    badge: "National Finalist",
-    description: "Distinction in computer science fundamentals, algorithmic problem solving, and software engineering concepts.",
+    badge: 'Participation',
+    description: 'Competed among 525,000+ students from 48,500+ institutions in the AI quiz hosted on Unstop.',
   },
 
-  // Research
+  // Internship & Workshops (verified directly from PDFs)
   {
-    id: "research-paper",
-    title: "Published Research Paper: AI-Driven Campus Placement Management System",
-    issuer: "IJSREM Journal (Vol. 10, Issue 5)",
-    date: "2026",
-    category: "Research",
-    fileUrl: "/certificates/machinelearning.pdf",
-    badge: "Peer-Reviewed Author",
-    description: "Authored peer-reviewed research analyzing ML-driven skill profiling, marks card OCR verification, and predictive campus placement matching.",
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    id: "intelligent-placement",
-    title: "Intelligent Placement Management System",
-    subtitle: "Proctored AI Assessment & Automated Eligibility Platform",
-    category: "Full-Stack",
-    description: "Unified, role-based campus placement platform featuring on-device webcam proctoring with TensorFlow.js COCO-SSD, AI vision marks-card OCR verification, and real-time student-to-company eligibility matching.",
-    problemStatement: "Campus placement preparation is fragmented across spreadsheets, emails, and unproctored forms where students tab out or cheat. Placement officers waste hundreds of hours manually verifying marks and cross-checking eligibility rules.",
-    architectureFlow: ["React 18 & Vite", "Supabase Auth + RLS", "TensorFlow.js (COCO-SSD)", "Gemini 2.5 Edge Functions", "Recharts Analytics"],
-    points: [
-      "Engineered on-device webcam proctoring using TensorFlow.js & COCO-SSD that detects unauthorized phones, tablets, and laptops locally with zero video leaving the student's browser.",
-      "Integrated AI vision OCR edge functions to verify marks cards, match student name and USN, and auto-compute cumulative CGPA from semester SGPAs.",
-      "Constructed an automated eligibility matching engine checking CGPA, branch, backlogs, and required skills with Supabase Realtime alerts and Resend transactional emails.",
-    ],
-    engineeringDecisions: [
-      "Ran COCO-SSD on-device with consecutive-frame verification to eliminate network bandwidth choke and false-positive proctoring alerts.",
-      "Secured 10 relational tables using Supabase Row Level Security (RLS) with security-definer helper functions to prevent privilege escalation.",
-    ],
-    tags: ["React 18", "TypeScript", "Tailwind CSS", "Supabase", "FastAPI / Deno", "TensorFlow.js", "COCO-SSD", "Gemini 2.5", "Recharts", "Vercel"],
-    github: "https://github.com/RoshanGowdaR/Intelligent-Placement-Management-System",
-    demo: "https://intelligent-placement-management-sy.vercel.app/",
-    featured: true,
-    stats: [
-      { label: "Proctoring", value: "On-Device ML" },
-      { label: "Verification", value: "AI Vision OCR" },
-      { label: "Database", value: "Postgres + RLS" },
-    ],
+    id: 'crystallize-devops-internship',
+    title: 'Certificate of Internship — DevOps',
+    issuer: 'Crystallize Technologies, Hassan',
+    date: 'May 01, 2024',
+    category: 'Internship & Workshops',
+    fileUrl: '/certificates/devops.pdf',
+    badge: 'Internship',
+    description: 'Completed DevOps internship from 1st January 2024 to 30th April 2024.',
   },
   {
-    id: "ophelia-ai",
-    title: "Ophelia AI",
-    subtitle: "AI-Powered Artisan Marketplace & Real-Time Auction Hub",
-    category: "Full-Stack",
-    description: "Full-stack AI commerce ecosystem empowering traditional craftspeople to reach global markets, featuring live bidding auctions, an intelligent LLaMA 3.3 70B chatbot assistant, and market trend analytics.",
-    problemStatement: "Traditional artisans struggle with market access, pricing transparency, and digital discovery. They need an accessible, multilingual platform with AI market insights and scheduled live auctions to sell directly to global buyers.",
-    architectureFlow: ["React 18 (Vite)", "FastAPI Async Backend", "Supabase DB & Storage", "Groq LPU (LLaMA 3.3 70B)", "Resend Email Dispatch"],
-    points: [
-      "Engineered an asynchronous Python FastAPI backend with JWT role-based access control (RBAC) governing Buyers, Artisans, and Platform Administrators.",
-      "Integrated Groq LPU inference (LLaMA 3.3 70B) with automatic backup API key fallback for the Ophelia navigation chatbot and market trend forecasting.",
-      "Constructed a real-time artisan auction engine with admin scheduling, approval workflows, live bidding events, and automated transactional emails via Resend.",
-    ],
-    engineeringDecisions: [
-      "Utilized Groq LPU API for instantaneous token generation supporting multilingual English + Kannada queries.",
-      "Implemented drag-and-drop artisan product uploads to Supabase Storage with optimistic UI updates and Sonner toast feedback.",
-    ],
-    tags: ["Python", "FastAPI", "React 18", "Tailwind CSS", "Groq API", "LLaMA 3.3 70B", "Supabase", "Resend", "JWT Auth", "Render"],
-    github: "https://github.com/RoshanGowdaR/ophelia-unbound-ai",
-    demo: "https://ophelia-unbound-ai.vercel.app/",
-    featured: true,
-    stats: [
-      { label: "AI Model", value: "LLaMA 3.3 70B" },
-      { label: "Backend", value: "FastAPI Async" },
-      { label: "Auctions", value: "Real-Time Bids" },
-    ],
+    id: 'aish-ml-workshop',
+    title: 'Machine Learning Workshop Certificate',
+    issuer: 'AISH Softwares',
+    date: 'September 05, 2023',
+    category: 'Internship & Workshops',
+    fileUrl: '/certificates/machinelearning.pdf',
+    badge: 'Workshop',
+    certificateId: 'AIINT/2023/W1026',
+    description: 'Certificate of excellence for completing the Machine Learning workshop conducted on 02/09/2023.',
   },
   {
-    id: "buildflow-erp",
-    title: "BuildFlow ERP",
-    subtitle: "Enterprise Construction ERP & 3D Analytics System",
-    category: "Full-Stack",
-    description: "Complete enterprise-grade Construction Management ERP platform featuring real-time project lifecycle tracking, material inventory, automatic cost & BOQ estimation, finance accounting, and 3D architectural visualizations.",
-    problemStatement: "Construction firms struggle with fragmented operations across disconnected spreadsheets for project management, material tracking, manual BOQ estimation, and cost accounting.",
-    architectureFlow: ["Next.js 14 & React 18", "Zustand State Store", "Three.js / React Three Fiber", "Laravel 11 REST API", "MySQL & Docker"],
-    points: [
-      "Architected a Next.js 14 App Router frontend with glassmorphism UI, Framer Motion page transitions, and interactive Three.js/React Three Fiber 3D asset visualizations.",
-      "Engineered complete project lifecycle modules: construction estimation with automatic cost & BOQ calculation, material inventory management, and ApexCharts financial analytics.",
-      "Configured robust client-side state management with Zustand, type-safe form validation using React Hook Form + Zod, and production containerization with Docker.",
-    ],
-    engineeringDecisions: [
-      "Used React Three Fiber and Drei for interactive 3D site asset models while optimizing render cycles for 60 FPS mobile UI fluidity.",
-      "Integrated Zustand with LocalStorage session persistence to handle multi-module state synchronization and real-time dashboard KPI updates.",
-    ],
-    tags: ["Next.js 14", "React", "TypeScript", "Three.js", "React Three Fiber", "Tailwind CSS", "Laravel 11", "MySQL", "Docker", "Zustand", "ApexCharts"],
-    github: "https://github.com/RoshanGowdaR/trackzo",
-    featured: true,
-    stats: [
-      { label: "Frontend", value: "Next.js 14 + R3F" },
-      { label: "Core Modules", value: "10 ERP Modules" },
-      { label: "Deployment", value: "Docker Container" },
-    ],
+    id: 'aish-cloud-workshop',
+    title: 'Cloud Computing Workshop Certificate',
+    issuer: 'AISH Softwares',
+    date: 'September 05, 2023',
+    category: 'Internship & Workshops',
+    fileUrl: '/certificates/cloud computing.pdf',
+    badge: 'Workshop',
+    certificateId: 'AIINT/2023/W00029',
+    description: 'Certificate of excellence for completing the Cloud Computing workshop conducted on 01/09/2023.',
   },
   {
-    id: "studybuddy",
-    title: "StudyBuddy",
-    subtitle: "Real-Time AI RAG Learning Ecosystem",
-    category: "AI / RAG",
-    description: "Full-stack application empowering students to query their own textbooks and notes directly with low-latency AI responses and hands-free conversational voice interaction.",
-    problemStatement: "Generic search engines give broad, unfocused results. Students needed a zero-latency conversational assistant that answers questions strictly from their own lecture notes and syllabus.",
-    architectureFlow: ["React Audio UI", "FastAPI Backend", "Chunking & FAISS Vector Search", "Groq LPU Inference", "Browser Speech Synthesis"],
-    points: [
-      "Engineered an end-to-end vector retrieval pipeline with semantic chunking and FAISS vector indexing exposed via clean FastAPI REST endpoints.",
-      "Integrated real-time speech-to-text (STT) and text-to-speech (TTS) for completely hands-free interaction, resolving cross-browser audio buffer and playback quirks.",
-      "Conceived, built, and shipped the complete full-stack product within a strict 24-hour hackathon window — took 1st Place at NeuroNex 2026.",
-    ],
-    engineeringDecisions: [
-      "Decided on FAISS with cosine similarity over expensive cloud vector databases to keep search latencies sub-250ms on modest compute.",
-      "Employed Groq LPU API for token generation to achieve instantaneous conversational feedback required for real-time speech interaction.",
-    ],
-    tags: ["Python", "FastAPI", "React", "LangChain", "FAISS", "Groq API", "Supabase", "REST APIs", "WebSockets"],
-    github: "https://github.com/RoshanGowdaR/Real-Time-AI-Learning-Companion",
-    featured: true,
-    award: "🏆 1st Place — NeuroNex 2026 Inter-College Hackathon",
-    stats: [
-      { label: "Hackathon Finish", value: "1st Place" },
-      { label: "Build Window", value: "24 Hours" },
-      { label: "Search Latency", value: "< 250ms" },
-    ],
-  },
-  {
-    id: "redrob",
-    title: "Redrob Candidate Ranking System",
-    subtitle: "High-Throughput Semantic Candidate Ranking Pipeline",
-    category: "Machine Learning",
-    description: "Automated scoring engine that evaluates candidate pools against 7 structured job requirements using semantic embeddings, activity signals, and rule-based disqualifiers.",
-    problemStatement: "Recruiters spend hundreds of hours manually screening unqualified resumes. Existing keyword searches fail to capture semantic skill relevance or penalize missing hard requirements.",
-    architectureFlow: ["Candidate Ingestion", "Sentence-Transformers (all-MiniLM-L6-v2)", "Cosine Similarity Matrix", "Activity Signal Scoring", "Streamlit Dashboard & CLI"],
-    points: [
-      "Engineered a precomputation embedding pipeline with all-MiniLM-L6-v2 to evaluate candidate profiles against 7 weighted job-description requirements.",
-      "Constructed a CLI ranking engine alongside an interactive Streamlit recruiter dashboard with instant filtering and candidate deep-dives.",
-      "Optimized vector computation and matrix operations to score large candidate pools and output the top 100 ranked candidates in ~64 seconds strictly on CPU.",
-    ],
-    engineeringDecisions: [
-      "Utilized all-MiniLM-L6-v2 due to its optimal balance between dense semantic capture and fast CPU vectorization.",
-      "Separated embedding precomputation from interactive filtering to reduce subsequent query times to near-zero.",
-    ],
-    tags: ["Python", "Sentence-Transformers", "all-MiniLM-L6-v2", "scikit-learn", "Pandas", "Streamlit", "CLI"],
-    github: "https://github.com/RoshanGowdaR/redrob-ranker",
-    featured: true,
-    stats: [
-      { label: "CPU Run Time", value: "~64 seconds" },
-      { label: "Embedding Model", value: "all-MiniLM-L6-v2" },
-      { label: "Criteria Scored", value: "7 JD Requirements" },
-    ],
-  },
-  {
-    id: "notification-prioritizer",
-    title: "Smart Notification Prioritizer",
-    subtitle: "Notification Triage & WhatsApp Emergency Dispatch",
-    category: "Cloud & DevOps",
-    description: "Full-stack notification prioritization and delivery system with automated WhatsApp dispatch and continuous integration test coverage.",
-    problemStatement: "Critical production alerts get drowned inside hundreds of low-severity notifications. Teams need intelligent priority triage and immediate escalation to channels people actually check.",
-    architectureFlow: ["FastAPI Event Ingest", "Priority Scoring Engine", "Twilio WhatsApp Webhook", "GitHub Actions CI/CD", "Pytest Suite"],
-    points: [
-      "Built a Python FastAPI backend and high-performance React (Vite) dashboard for realtime notification triage and delivery tracking.",
-      "Engineered automated WhatsApp dispatch via a resilient Twilio webhook integration with error retry logic.",
-      "Configured a continuous integration workflow with GitHub Actions running a comprehensive Pytest suite for sync and filtering logic.",
-    ],
-    engineeringDecisions: [
-      "Wrote complete automated Pytest suites inside GitHub Actions to ensure zero regressions in priority scoring rules before merge.",
-    ],
-    tags: ["Python", "FastAPI", "React (Vite)", "Twilio API", "WhatsApp Webhook", "GitHub Actions", "Pytest", "CI/CD"],
-    github: "https://github.com/RoshanGowdaR/Smart_Notification_Prioritizer",
-    featured: true,
-    stats: [
-      { label: "Delivery Speed", value: "< 2s Dispatch" },
-      { label: "CI/CD Pipeline", value: "GitHub Actions + Pytest" },
-      { label: "Channel", value: "Twilio WhatsApp" },
-    ],
-  },
-  {
-    id: "krishimitra",
-    title: "KrishiMitra",
-    subtitle: "AI-Powered Multilingual Smart Agriculture Platform",
-    category: "Full-Stack",
-    description: "Multilingual conversational platform connecting farmers directly to crop disease diagnosis, treatment recommendations, and government schemes through speech interaction.",
-    problemStatement: "Farmers and rural agricultural workers frequently face technical or literacy barriers when navigating complex text-heavy apps to diagnose crop disease.",
-    architectureFlow: ["Browser Voice STT", "FastAPI Gateway", "Groq LPU LLM Reasoning", "Supabase DB", "Multilingual TTS Synthesis"],
-    points: [
-      "Developed a responsive React interface and FastAPI backend integrated with ultra-low-latency Groq LLM inference.",
-      "Implemented browser-based conversational speech interaction (STT/TTS) enabling hands-free, multilingual voice consultations.",
-      "Integrated Supabase for historical advisory logs, crop disease telemetry, and farmer location-specific weather guidance.",
-    ],
-    engineeringDecisions: [
-      "Leveraged Web Speech API with automatic fallback to text input to ensure high accessibility across low-bandwidth rural mobile devices.",
-    ],
-    tags: ["Python", "FastAPI", "React", "Groq API", "Supabase", "Voice APIs", "STT / TTS", "Agritech AI"],
-    github: "https://github.com/RoshanGowdaR/KrishiMitra",
-    featured: true,
-    stats: [
-      { label: "Inference Engine", value: "Groq LPU" },
-      { label: "Interaction", value: "Voice-First STT/TTS" },
-      { label: "Storage", value: "Supabase DB" },
-    ],
-  },
-];
-
-export const EXPERIENCES: Experience[] = [
-  {
-    role: "DevOps Intern",
-    company: "Crystallize Technologies",
-    location: "Hassan, Karnataka, India",
-    period: "Jan 2024 – Apr 2024",
-    type: "Engineering Internship",
-    description: "Collaborated with senior infrastructure engineers to containerize production services, automate delivery pipelines, and orchestrate Kubernetes clusters.",
-    bullets: [
-      "Containerized microservices using Docker, optimizing layer caching to decrease continuous build times by over 30%.",
-      "Constructed and maintained automated CI/CD pipelines utilizing Jenkins and GitHub webhooks for reliable continuous deployment.",
-      "Gained hands-on experience orchestrating workloads with Kubernetes, configuring deployments, services, pods, and cluster monitoring.",
-      "Applied Git-based version control workflows and resolved complex deployment merge conflicts in an agile team environment.",
-    ],
-    tech: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions", "Git", "Linux CLI", "Bash Scripting", "CI/CD"],
-    keyMetrics: [
-      "30%+ Build Time Reduction via Docker Layer Caching",
-      "Zero-downtime automated Jenkins deployments",
-      "Multi-container Kubernetes pod orchestration",
-    ],
-  },
-];
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Languages & Core Systems",
-    iconName: "Code2",
-    description: "Primary programming languages for backend architectures, systems, and algorithms",
-    skills: [
-      { name: "Python", tier: "Core Stack", note: "Primary backend & ML language (Async, Typing, OOP)" },
-      { name: "JavaScript", tier: "Core Stack", note: "Modern ES6+ frontend & Node.js ecosystem" },
-      { name: "TypeScript", tier: "Core Stack", note: "Type-safe interfaces, generics & Next.js" },
-      { name: "Java", tier: "Familiar", note: "Object-oriented programming & concurrency" },
-      { name: "SQL", tier: "Core Stack", note: "Complex queries, joins, indexing & relational design" },
-    ],
-  },
-  {
-    title: "Backend & Microservices",
-    iconName: "Server",
-    description: "High-performance microservices, REST APIs, asynchronous pipelines & webhooks",
-    skills: [
-      { name: "FastAPI", tier: "Core Stack", note: "High-throughput async endpoints & Pydantic schemas" },
-      { name: "REST API Design", tier: "Core Stack", note: "Idempotency, auth tokens, error handling & OpenAPI" },
-      { name: "Node.js", tier: "Core Stack", note: "Event-driven runtime & asynchronous tooling" },
-      { name: "Express.js", tier: "Familiar", note: "Middleware pipelines & routing architecture" },
-      { name: "WebSockets & Audio", tier: "Core Stack", note: "Real-time bi-directional STT/TTS audio streaming" },
-    ],
-  },
-  {
-    title: "Cloud Infrastructure & DevOps",
-    iconName: "Cloud",
-    description: "Containerization, infrastructure orchestration, and automated CI/CD pipelines",
-    skills: [
-      { name: "Docker", tier: "Core Stack", note: "Multi-stage builds, containerization & layer caching" },
-      { name: "Kubernetes", tier: "Core Stack", note: "Pods, services, deployments & cluster orchestration" },
-      { name: "GitHub Actions (CI/CD)", tier: "Core Stack", note: "Automated test suites, linter & deployment workflows" },
-      { name: "AWS (S3, EC2, IAM, CLI)", tier: "Core Stack", note: "AWS Certified fundamentals, security policies & cloud storage" },
-      { name: "Jenkins", tier: "Core Stack", note: "Continuous integration pipelines & automated triggers" },
-      { name: "Git & Linux CLI", tier: "Core Stack", note: "Branching strategies, merge conflict triage & bash scripting" },
-    ],
-  },
-  {
-    title: "Applied AI & Vector RAG",
-    iconName: "Sparkles",
-    description: "Applied LLMs, retrieval-augmented generation (RAG), and semantic pipelines",
-    skills: [
-      { name: "RAG / FAISS", tier: "Core Stack", note: "End-to-end retrieval pipelines, chunking & re-ranking" },
-      { name: "LangChain", tier: "Core Stack", note: "Document loaders, prompt chains & conversational memory" },
-      { name: "LLM APIs (Groq / Gemini)", tier: "Core Stack", note: "Ultra-low-latency LPU inference & rate-limit handling" },
-      { name: "TensorFlow.js (COCO-SSD)", tier: "Core Stack", note: "On-device browser object detection & proctoring" },
-      { name: "Sentence-Transformers", tier: "Core Stack", note: "Semantic embeddings using all-MiniLM-L6-v2" },
-    ],
-  },
-  {
-    title: "Modern Web & Frontend",
-    iconName: "Layout",
-    description: "Responsive, accessible, and reactive user interfaces with modern web standards",
-    skills: [
-      { name: "React.js", tier: "Core Stack", note: "Custom hooks, state management & reactive UI" },
-      { name: "Next.js", tier: "Core Stack", note: "App Router, SSR, layouts & bundle optimization" },
-      { name: "Tailwind CSS", tier: "Core Stack", note: "Modern responsive utilities & dark design systems" },
-      { name: "Framer Motion", tier: "Core Stack", note: "Fluid micro-interactions & hardware-accelerated animations" },
-      { name: "Three.js", tier: "Familiar", note: "WebGL canvases, 3D geometries & particle systems" },
-    ],
-  },
-  {
-    title: "Databases & Storage",
-    iconName: "Database",
-    description: "Relational, document-based, vector, and serverless distributed databases",
-    skills: [
-      { name: "PostgreSQL (Supabase/NeonDB)", tier: "Core Stack", note: "Relational modeling, migrations & connection pooling" },
-      { name: "FAISS (Vector Store)", tier: "Core Stack", note: "Dense vector indexation & cosine similarity search" },
-      { name: "MongoDB", tier: "Core Stack", note: "Document collections, indexing & aggregation pipelines" },
-      { name: "Redis", tier: "Familiar", note: "In-memory caching & session token storage" },
-    ],
-  },
-];
-
-export const ACHIEVEMENTS: Achievement[] = CERTIFICATES.map((c) => ({
-  ...c,
-  organization: c.issuer,
-  type: c.category,
-  certificatePdf: c.fileUrl,
-}));
-
-export const RECRUITER_PILLARS = [
-  {
-    title: "Proven Under Real Deadlines",
-    subtitle: "Hackathon Champion & Fast Shipper",
-    description: "Built, debugged cross-browser audio STT/TTS, and deployed StudyBuddy within 24 hours, securing 1st Place at NeuroNex 2026.",
-    icon: "Trophy",
-    metric: "1st Place (24h)",
-  },
-  {
-    title: "Production DevOps Mindset",
-    subtitle: "Docker, K8s & CI/CD Pipelines",
-    description: "Completed DevOps internship at Crystallize Technologies. Builds software with containerization, Kubernetes orchestration, and automated Jenkins pipelines.",
-    icon: "Server",
-    metric: "DevOps Intern",
-  },
-  {
-    title: "Pragmatic AI Systems Engineering",
-    subtitle: "RAG, Vector Search & Embeddings",
-    description: "Designs robust vector retrieval pipelines (FAISS, LangChain, Groq LLMs) and CPU-optimized ranking engines (all-MiniLM-L6-v2) focused on measurable latency.",
-    icon: "Sparkles",
-    metric: "RAG & FAISS",
-  },
-  {
-    title: "Rigorous CS Foundations",
-    subtitle: "Data Structures & Systems",
-    description: "Consistently strong academic performance (CGPA 8.37) coupled with peer-reviewed research published in IJSREM journal on ML placement matching.",
-    icon: "GraduationCap",
-    metric: "8.37 CGPA",
+    id: 'aish-appreciation',
+    title: 'Certificate of Appreciation — Best Performer',
+    issuer: 'AISH Softwares',
+    date: 'January 23, 2023',
+    category: 'Internship & Workshops',
+    fileUrl: '/certificates/appreciation.pdf',
+    badge: 'Best Performer',
+    description: 'Awarded for outstanding participation and active engagement in technical workshops.',
   },
 ];
