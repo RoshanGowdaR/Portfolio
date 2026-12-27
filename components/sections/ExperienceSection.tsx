@@ -19,23 +19,23 @@ export default function ExperienceSection() {
       id="experience"
       className="relative bg-paper-warm text-ink py-24 sm:py-32 border-t border-line-light overflow-x-clip"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
           <div>
             <Reveal variant="left" distance={36} duration={0.75}>
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-4">
-                03 — Experience
+              <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt font-medium mb-4">
+                04 — Experience
               </p>
             </Reveal>
             <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
-              <h2 className="text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
                 Work <span className="font-serif italic font-normal text-cobalt">history</span>
               </h2>
             </Reveal>
           </div>
           <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
-            <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
+            <p className="max-w-sm text-base leading-relaxed text-ink-muted">
               Verified internship experience sourced directly from resume and signed completion
               certificate.
             </p>
@@ -103,9 +103,9 @@ export default function ExperienceSection() {
                       delay={0.12 + idx * 0.1}
                       distance={36}
                       duration={0.8}
-                      className="py-4 flex items-baseline gap-4 text-sm sm:text-[15px] leading-relaxed text-ink-muted"
+                      className="py-4 flex items-baseline gap-4 text-[15px] sm:text-base leading-relaxed text-ink-muted"
                     >
-                      <span className="font-mono text-[11px] text-ink-subtle shrink-0">
+                      <span className="font-mono text-xs text-cobalt font-medium shrink-0">
                         0{idx + 1}
                       </span>
                       <span>{item}</span>

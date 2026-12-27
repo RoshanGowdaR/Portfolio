@@ -4,17 +4,17 @@ import { PERSONAL_INFO } from '@/data/portfolioData';
 export default function Footer() {
   return (
     <footer className="bg-ink text-paper border-t border-line-dark py-10">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1">
           <p className="text-sm font-medium text-paper">{PERSONAL_INFO.name}</p>
-          <p className="text-[11px] font-mono text-paper/45">
+          <p className="text-xs font-mono text-chalk-muted">
             © {new Date().getFullYear()} · {PERSONAL_INFO.location}
           </p>
         </div>
 
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-[0.14em] text-paper/60"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-[0.12em] text-chalk-soft"
         >
           <a href="#top" className="hover:text-paper transition-colors">
             Back to Top ↑

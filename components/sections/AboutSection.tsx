@@ -34,17 +34,17 @@ export default function AboutSection() {
       id="about"
       className="relative bg-paper text-ink py-24 sm:py-32 border-t border-line-light overflow-x-clip"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left Column: Kicker & Editorial Heading */}
           <div className="lg:col-span-5">
             <Reveal variant="left" distance={36} duration={0.75}>
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-5">
-                02 — About
+              <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt font-medium mb-5">
+                03 — About
               </p>
             </Reveal>
             <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+              <h2 className="text-[clamp(2.2rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
                 {ABOUT_NARRATIVE.headlineLead}{' '}
                 <span className="font-serif italic font-normal text-cobalt">
                   {ABOUT_NARRATIVE.headlineAccent}
@@ -66,10 +66,10 @@ export default function AboutSection() {
                     duration={0.8}
                   >
                     <div className="py-3.5 grid grid-cols-12 gap-3 items-baseline">
-                      <dt className="col-span-4 text-[11px] font-mono uppercase tracking-[0.12em] text-ink-subtle">
+                      <dt className="col-span-4 text-xs font-mono uppercase tracking-[0.12em] text-ink-subtle">
                         {fact.label}
                       </dt>
-                      <dd className="col-span-8 text-sm text-ink font-medium">{fact.value}</dd>
+                      <dd className="col-span-8 text-[15px] text-ink font-medium">{fact.value}</dd>
                     </div>
                   </Reveal>
                 ))}
@@ -84,8 +84,8 @@ export default function AboutSection() {
                 <p
                   className={
                     i === 0
-                      ? 'text-lg sm:text-[1.3rem] leading-[1.6] text-ink font-normal'
-                      : 'text-[15px] sm:text-base leading-[1.78] text-ink-muted'
+                      ? 'text-lg sm:text-[1.35rem] leading-[1.65] text-ink font-normal'
+                      : 'text-base sm:text-[17px] leading-[1.78] text-ink-muted'
                   }
                 >
                   {para}
@@ -106,10 +106,10 @@ export default function AboutSection() {
                     duration={0.85}
                   >
                     <div>
-                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-cobalt mb-2">
+                      <p className="text-xs font-mono uppercase tracking-[0.14em] text-cobalt font-medium mb-2">
                         {pillar.title}
                       </p>
-                      <p className="text-sm leading-relaxed text-ink-muted">{pillar.copy}</p>
+                      <p className="text-[15px] leading-relaxed text-ink-muted">{pillar.copy}</p>
                     </div>
                   </Reveal>
                 ))}

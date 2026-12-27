@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
+  { label: 'Journey', href: '#journey' },
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
@@ -78,17 +79,17 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             : 'bg-paper/90 backdrop-blur-sm border-b border-transparent'
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[74px] flex items-center justify-between gap-4">
           {/* Wordmark */}
           <a
             href="#top"
-            className="text-sm sm:text-[15px] font-semibold tracking-tight text-ink whitespace-nowrap hover:text-cobalt transition-colors"
+            className="text-[15px] sm:text-base font-semibold tracking-tight text-ink whitespace-nowrap hover:text-cobalt transition-colors"
           >
             {PERSONAL_INFO.name}
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.href;
               return (
@@ -96,7 +97,7 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
                   key={item.label}
                   href={item.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`text-[11px] font-mono uppercase tracking-[0.14em] transition-colors link-underline ${
+                  className={`text-xs font-mono uppercase tracking-[0.12em] transition-colors link-underline ${
                     isActive
                       ? 'text-cobalt font-medium after:scale-x-100 after:bg-cobalt'
                       : 'text-ink-muted hover:text-ink'
@@ -113,20 +114,20 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenCvModal}
-              className="hidden sm:inline-flex text-[11px] font-mono uppercase tracking-[0.14em] text-ink-muted hover:text-ink transition-colors link-underline"
+              className="hidden sm:inline-flex text-xs font-mono uppercase tracking-[0.12em] text-ink-muted hover:text-ink transition-colors link-underline"
             >
               Resume
             </button>
             <button
               type="button"
               onClick={onOpenCvModal}
-              className="sm:hidden text-[11px] font-mono uppercase tracking-[0.12em] text-ink-muted hover:text-ink px-2 py-1"
+              className="sm:hidden text-xs font-mono uppercase tracking-[0.12em] text-ink-muted hover:text-ink px-2 py-1"
             >
               CV
             </button>
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-ink text-paper text-[11px] font-mono uppercase tracking-[0.14em] hover:bg-cobalt transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 bg-ink text-paper text-xs font-mono uppercase tracking-[0.12em] hover:bg-cobalt transition-colors"
             >
               <span>Contact</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

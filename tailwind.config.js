@@ -14,18 +14,25 @@ module.exports = {
         },
         ink: {
           DEFAULT: '#141413',
-          soft: '#21211F',
-          muted: '#4A4842',
-          subtle: '#6E6B62',
+          soft: '#1F1F1D',
+          muted: '#3D3B35',
+          subtle: '#57544C',
+        },
+        // High-contrast secondary tones for dark (#141413) sections (WCAG AA+)
+        chalk: {
+          DEFAULT: '#F5F2EB',
+          soft: '#DDD9CE',
+          muted: '#BEB9AD',
+          subtle: '#A8A295',
         },
         line: {
-          light: '#D9D4C7',
-          dark: 'rgba(245, 242, 235, 0.14)',
+          light: '#CFC9B9',
+          dark: 'rgba(245, 242, 235, 0.2)',
         },
         cobalt: {
           DEFAULT: '#1E40AF',
           bright: '#2553E8',
-          soft: '#8BA7FF',
+          soft: '#9BB3FF',
           tint: '#E8ECF9',
         },
       },
@@ -35,7 +42,7 @@ module.exports = {
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       transitionTimingFunction: {
-        editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

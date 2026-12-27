@@ -1,7 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShieldCheck, Mic, Database, ArrowRight, FileSearch, Layers, Cpu } from 'lucide-react';
+import {
+  ShieldCheck,
+  Mic,
+  Database,
+  ArrowRight,
+  FileSearch,
+  Layers,
+  Cpu,
+  Server,
+  Globe,
+  Sparkles,
+} from 'lucide-react';
 import { ProjectCaseStudy } from '@/data/portfolioData';
 
 interface ProjectVisualPlateProps {
@@ -12,43 +23,120 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
   const [ipmsTab, setIpmsTab] = useState<'student' | 'admin' | 'security'>('student');
 
   if (project.visualSchema.kind === 'nudisetu') {
+    const layers = [
+      { id: '01', name: 'WebRTC VAD & STT', note: 'Kannada · Indian English · Kanglish' },
+      { id: '02', name: 'Deterministic Engine', note: 'FOIR / LTV rules & state machine' },
+      { id: '03', name: 'LLM Interface', note: 'Conversational phrasing & repairs only' },
+      { id: '04', name: 'Output Response Guard', note: 'Validates reply before speech synthesis' },
+    ];
+
     return (
-      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 lg:p-10 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]">
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-line-dark">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/60">
-            Project Status Plate · 01
+      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            Architecture Schematic · Active Build
           </span>
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.12em] text-cobalt-soft">
-            <span className="w-1.5 h-1.5 rounded-full bg-cobalt-soft" />
-            In Development
+          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-cobalt-soft font-medium">
+            <span className="w-2 h-2 rounded-full bg-cobalt-soft" />
+            Ongoing
           </span>
         </div>
 
-        <div className="my-10 flex flex-col items-center text-center">
-          <div className="w-16 h-16 border border-line-dark flex items-center justify-center mb-6">
-            <Mic className="w-6 h-6 text-paper/85" strokeWidth={1.5} />
+        <div className="my-7">
+          <div className="flex items-center gap-3 mb-2">
+            <Mic className="w-5 h-5 text-cobalt-soft shrink-0" />
+            <p className="font-serif italic text-3xl sm:text-[2.2rem] text-chalk leading-none">
+              &ldquo;CODE DECIDES. LLM SPEAKS.&rdquo;
+            </p>
           </div>
-          <p className="font-serif italic text-3xl sm:text-4xl text-paper tracking-tight">
-            NudiSetu
+          <p className="text-sm text-chalk-soft mt-3 leading-relaxed">
+            Core engineering axiom governing every Kannada, English, and Kanglish loan-qualification turn.
           </p>
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-paper/50 mt-2">
-            Voice-Focused Memory Companion
-          </p>
-          {/* Minimal static waveform lines (architectural motif, no fake live data) */}
-          <div className="mt-8 flex items-center gap-1.5 h-8" aria-hidden="true">
-            {[10, 18, 28, 16, 32, 22, 14, 26, 20, 12, 24, 16, 10].map((h, i) => (
-              <span
-                key={i}
-                style={{ height: `${h}px` }}
-                className="w-[2px] bg-paper/30"
-              />
+
+          <div className="mt-6 space-y-3">
+            {layers.map((l) => (
+              <div
+                key={l.id}
+                className="border border-line-dark bg-ink px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="text-xs font-mono text-cobalt-soft">{l.id}</span>
+                  <span className="text-[15px] font-medium text-chalk">{l.name}</span>
+                </div>
+                <span className="text-xs sm:text-[13px] font-mono text-chalk-muted pl-7 sm:pl-0">
+                  {l.note}
+                </span>
+              </div>
             ))}
           </div>
         </div>
 
-        <div className="pt-4 border-t border-line-dark flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-paper/45">
-          <span>github.com/RoshanGowdaR/NudiSetu</span>
-          <span>Schematic · No unverified claims</span>
+        <div className="grid grid-cols-3 gap-4 pt-5 border-t border-line-dark">
+          <div>
+            <p className="text-xl font-semibold text-chalk font-mono">140</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">Python Tests</p>
+          </div>
+          <div>
+            <p className="text-xl font-semibold text-chalk font-mono">26</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">Frontend Tests</p>
+          </div>
+          <div>
+            <p className="text-xl font-semibold text-chalk font-mono">PG 16</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">Docker + Alembic</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.visualSchema.kind === 'cpp-lb') {
+    const pipeline = [
+      { id: '01', label: 'ServerSocket', detail: 'POSIX socket / SO_REUSEPORT / poll()' },
+      { id: '02', label: 'Bounded ThreadPool', detail: 'Fixed workers · 503 backpressure' },
+      { id: '03', label: 'RFC 9112 HttpParser', detail: 'Streaming state machine · 8 KB hdr limit' },
+      { id: '04', label: 'ILoadBalancer', detail: 'Round Robin & Least Connections' },
+      { id: '05', label: 'HealthChecker', detail: 'Active probes + hysteresis recovery' },
+    ];
+
+    return (
+      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            Architecture Schematic · C++20 Core
+          </span>
+          <Server className="w-4 h-4 text-cobalt-soft" />
+        </div>
+
+        <div className="my-6 space-y-3">
+          {pipeline.map((node) => (
+            <div
+              key={node.id}
+              className="border border-line-dark bg-ink px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-cobalt-soft">{node.id}</span>
+                <span className="text-[15px] font-medium text-chalk">{node.label}</span>
+              </div>
+              <span className="text-xs sm:text-[13px] font-mono text-chalk-muted pl-7 sm:pl-0">
+                {node.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-4 pt-5 border-t border-line-dark">
+          <div>
+            <p className="text-lg font-semibold text-chalk font-mono">/health</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">JSON Status</p>
+          </div>
+          <div>
+            <p className="text-lg font-semibold text-chalk font-mono">/metrics</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">Prometheus</p>
+          </div>
+          <div>
+            <p className="text-lg font-semibold text-chalk font-mono">ASan</p>
+            <p className="text-xs font-mono text-chalk-muted mt-0.5">Leak-Checked</p>
+          </div>
         </div>
       </div>
     );
@@ -60,30 +148,30 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
         title: 'Student Assessment Lifecycle',
         rows: [
           { step: '01', label: 'Ordered Onboarding', detail: 'Identity & skills → resume → marks cards' },
-          { step: '02', label: 'AI Vision OCR Check', detail: 'verify-markscard matches name/USN & computes CGPA' },
-          { step: '03', label: 'Live Eligibility Check', detail: 'CGPA, branch, backlogs, required skills & semester' },
-          { step: '04', label: 'Proctored Assessment', detail: 'Fullscreen lockdown + local TF.js COCO-SSD scan' },
-          { step: '05', label: 'AI Mistake Review', detail: 'generate-feedback produces topic revision notes' },
+          { step: '02', label: 'AI Vision OCR Check', detail: 'verify-markscard matches name/USN & CGPA' },
+          { step: '03', label: 'Live Eligibility Engine', detail: 'CGPA, branch, backlogs, skills & semester' },
+          { step: '04', label: 'Proctored Assessment', detail: 'Fullscreen lock + local TF.js COCO-SSD' },
+          { step: '05', label: 'AI Mistake Review', detail: 'generate-feedback topic revision plan' },
         ],
       },
       admin: {
         title: 'Placement Officer Workbench',
         rows: [
-          { step: '01', label: 'Three-Mode Authoring', detail: 'Manual UI, Gemini 2.5 Flash prompt, or PDF extract' },
-          { step: '02', label: 'Retake Question Pool', detail: 'Separate randomized bank with required justification' },
-          { step: '03', label: 'Tunable Proctor Config', detail: 'Threshold (0.3–0.9), frames (1–5), grace & allowlist' },
-          { step: '04', label: 'Forensic Reports', detail: 'Event timeline, false-positive override & CSV export' },
-          { step: '05', label: 'Shortlisting Formula', detail: 'Test Score 40% + CGPA 30% + Improvement 30%' },
+          { step: '01', label: 'Three-Mode Authoring', detail: 'Manual, Gemini 2.5 Flash, or PDF extract' },
+          { step: '02', label: 'Retake Question Pool', detail: 'Separate bank + written justification' },
+          { step: '03', label: 'Tunable Proctor Config', detail: 'Threshold 0.3–0.9 · frames 1–5 · allowlist' },
+          { step: '04', label: 'Forensic Reports', detail: 'Timeline, false-positive override & CSV' },
+          { step: '05', label: 'Shortlisting Formula', detail: 'Score 40% + CGPA 30% + Improvement 30%' },
         ],
       },
       security: {
         title: 'Database & Access Control',
         rows: [
-          { step: '01', label: '10 RLS-Protected Tables', detail: 'profiles, user_roles, companies, tests, audit_logs...' },
-          { step: '02', label: 'Isolated RBAC Table', detail: 'Separate user_roles with SECURITY DEFINER has_role()' },
-          { step: '03', label: 'Mandatory Admin 2FA', detail: 'TOTP enforced on password and Google OAuth sign-in' },
-          { step: '04', label: 'Private Storage Buckets', detail: 'resumes & markscards served via signed URLs only' },
-          { step: '05', label: 'Role Session Policies', detail: 'Tab-scoped student session · 1h admin idle timeout' },
+          { step: '01', label: '10 RLS-Protected Tables', detail: 'profiles, user_roles, tests, audit_logs...' },
+          { step: '02', label: 'Isolated RBAC Table', detail: 'SECURITY DEFINER has_role() helper' },
+          { step: '03', label: 'Mandatory Admin 2FA', detail: 'TOTP enforced on password & OAuth' },
+          { step: '04', label: 'Private Storage Buckets', detail: 'Signed URLs only for resumes & marks' },
+          { step: '05', label: 'Role Session Policies', detail: 'Tab-scoped student · 1h admin timeout' },
         ],
       },
     };
@@ -92,12 +180,11 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
 
     return (
       <div className="border border-line-dark bg-ink-soft flex flex-col">
-        {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-4 border-b border-line-dark">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/60">
-            Verified System Map · From Project Docs
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            Architecture Map · Interactive
           </span>
-          <div className="flex items-center gap-1" role="tablist" aria-label="IPMS Elite architecture views">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="IPMS architecture views">
             {([
               { id: 'student', label: 'Student' },
               { id: 'admin', label: 'Admin' },
@@ -109,10 +196,10 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
                 role="tab"
                 aria-selected={ipmsTab === tab.id}
                 onClick={() => setIpmsTab(tab.id)}
-                className={`px-3 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors border ${
+                className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors border ${
                   ipmsTab === tab.id
-                    ? 'bg-paper text-ink border-paper'
-                    : 'text-paper/60 border-transparent hover:text-paper hover:border-line-dark'
+                    ? 'bg-chalk text-ink border-chalk font-medium'
+                    : 'text-chalk-soft border-transparent hover:text-chalk hover:border-line-dark'
                 }`}
               >
                 {tab.label}
@@ -121,27 +208,26 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
           </div>
         </div>
 
-        {/* Active Panel */}
         <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-5">
               {ipmsTab === 'student' && <Layers className="w-4 h-4 text-cobalt-soft" />}
               {ipmsTab === 'admin' && <FileSearch className="w-4 h-4 text-cobalt-soft" />}
               {ipmsTab === 'security' && <ShieldCheck className="w-4 h-4 text-cobalt-soft" />}
-              <h4 className="text-sm font-medium text-paper">{current.title}</h4>
+              <h4 className="text-base font-medium text-chalk">{current.title}</h4>
             </div>
 
             <div className="divide-y divide-line-dark border-y border-line-dark">
               {current.rows.map((row) => (
                 <div
                   key={row.step}
-                  className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
+                  className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
                 >
-                  <span className="sm:col-span-5 flex items-baseline gap-3 text-[13px] font-medium text-paper">
-                    <span className="font-mono text-[11px] text-paper/40">{row.step}</span>
+                  <span className="sm:col-span-5 flex items-baseline gap-3 text-[15px] font-medium text-chalk">
+                    <span className="font-mono text-xs text-cobalt-soft">{row.step}</span>
                     <span>{row.label}</span>
                   </span>
-                  <span className="sm:col-span-7 text-xs font-mono text-paper/60 pl-7 sm:pl-0">
+                  <span className="sm:col-span-7 text-xs sm:text-[13px] font-mono text-chalk-soft pl-7 sm:pl-0">
                     {row.detail}
                   </span>
                 </div>
@@ -149,19 +235,18 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
             </div>
           </div>
 
-          {/* Verified Spec Strip */}
-          <div className="mt-6 grid grid-cols-3 gap-4 pt-2 text-left">
+          <div className="mt-6 grid grid-cols-3 gap-4 pt-2">
             <div>
-              <p className="text-lg sm:text-xl font-medium text-paper font-mono">10</p>
-              <p className="text-[11px] text-paper/50 font-mono">Postgres Tables (RLS)</p>
+              <p className="text-xl font-semibold text-chalk font-mono">84</p>
+              <p className="text-xs text-chalk-muted font-mono mt-0.5">Vitest Passed</p>
             </div>
             <div>
-              <p className="text-lg sm:text-xl font-medium text-paper font-mono">10</p>
-              <p className="text-[11px] text-paper/50 font-mono">Deno Edge Functions</p>
+              <p className="text-xl font-semibold text-chalk font-mono">10</p>
+              <p className="text-xs text-chalk-muted font-mono mt-0.5">Edge Functions</p>
             </div>
             <div>
-              <p className="text-lg sm:text-xl font-medium text-paper font-mono">Local</p>
-              <p className="text-[11px] text-paper/50 font-mono">COCO-SSD Proctoring</p>
+              <p className="text-xl font-semibold text-chalk font-mono">Local</p>
+              <p className="text-xs text-chalk-muted font-mono mt-0.5">COCO-SSD ML</p>
             </div>
           </div>
         </div>
@@ -169,67 +254,25 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
     );
   }
 
-  if (project.visualSchema.kind === 'krishimitra') {
-    const stages = [
-      { label: 'Input Layer', value: 'Browser Speech-to-Text', note: 'Multilingual voice capture' },
-      { label: 'API Layer', value: 'Python FastAPI', note: 'Request routing & orchestration' },
-      { label: 'Reasoning', value: 'Groq LLM APIs', note: 'Crop-disease & agri guidance' },
-      { label: 'Persistence', value: 'Supabase', note: 'Backend database & storage' },
-      { label: 'Response', value: 'Browser Text-to-Speech', note: 'Conversational audio output' },
-    ];
-
-    return (
-      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
-        <div className="flex items-center justify-between pb-4 mb-6 border-b border-line-dark">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/60">
-            Voice Pipeline · Architecture Overview
-          </span>
-          <Mic className="w-4 h-4 text-cobalt-soft" />
-        </div>
-
-        <div className="space-y-3">
-          {stages.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-paper/40 w-6 shrink-0">0{i + 1}</span>
-              <div className="flex-1 border border-line-dark bg-ink px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <div>
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
-                    {s.label}
-                  </p>
-                  <p className="text-sm font-medium text-paper">{s.value}</p>
-                </div>
-                <span className="text-xs font-mono text-paper/55">{s.note}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-6 pt-4 border-t border-line-dark text-[11px] font-mono text-paper/45">
-          Schematic derived from verified resume summary (React · FastAPI · Groq · Supabase · Voice APIs).
-        </p>
-      </div>
-    );
-  }
-
   if (project.visualSchema.kind === 'studybuddy') {
     const ragSteps = [
-      { id: '01', label: 'Documents', detail: 'Student notes & study material' },
+      { id: '01', label: 'Documents', detail: 'Student notes, PDFs & syllabus' },
       { id: '02', label: 'Chunk + Embed', detail: 'LangChain document processing' },
-      { id: '03', label: 'FAISS Index', detail: 'Semantic vector similarity search' },
-      { id: '04', label: 'FastAPI REST', detail: 'Self-built retrieval endpoints' },
-      { id: '05', label: 'Groq + Voice', detail: 'LLM answers with STT/TTS loop' },
+      { id: '03', label: 'FAISS Index', detail: 'Persistent per-user vector store' },
+      { id: '04', label: 'FastAPI REST', detail: 'Async Python retrieval middleware' },
+      { id: '05', label: 'Groq + Voice', detail: 'Llama 3.3 70B with STT/TTS loop' },
     ];
 
     return (
       <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
-        <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-line-dark">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/60">
-            RAG Retrieval Pipeline · 24h Build
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            RAG Schematic · 24h Hackathon Build
           </span>
-          <span className="text-[11px] font-mono text-cobalt-soft">1st Place · NeuroNex 2026</span>
+          <span className="text-xs font-mono text-cobalt-soft font-medium">1st Place · NeuroNex 2026</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {ragSteps.map((step, i) => (
             <div
               key={step.id}
@@ -238,23 +281,110 @@ export default function ProjectVisualPlate({ project }: ProjectVisualPlateProps)
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] text-paper/40">{step.id}</span>
+                <span className="font-mono text-xs text-cobalt-soft">{step.id}</span>
                 {i === 2 ? (
-                  <Database className="w-3.5 h-3.5 text-cobalt-soft" />
+                  <Database className="w-4 h-4 text-cobalt-soft" />
                 ) : i === 4 ? (
-                  <Cpu className="w-3.5 h-3.5 text-cobalt-soft" />
+                  <Cpu className="w-4 h-4 text-cobalt-soft" />
                 ) : (
-                  <ArrowRight className="w-3.5 h-3.5 text-paper/30" />
+                  <ArrowRight className="w-4 h-4 text-chalk-muted" />
                 )}
               </div>
-              <p className="text-sm font-medium text-paper">{step.label}</p>
-              <p className="text-xs font-mono text-paper/55 mt-1">{step.detail}</p>
+              <p className="text-[15px] font-medium text-chalk">{step.label}</p>
+              <p className="text-xs sm:text-[13px] font-mono text-chalk-soft mt-1">{step.detail}</p>
             </div>
           ))}
         </div>
 
-        <p className="mt-6 pt-4 border-t border-line-dark text-[11px] font-mono text-paper/45">
-          Schematic derived from verified resume & NeuroNex 2026 hackathon record.
+        <p className="mt-6 pt-4 border-t border-line-dark text-xs font-mono text-chalk-muted">
+          Illustration derived from StudyBuddy repository README & NeuroNex 2026 record.
+        </p>
+      </div>
+    );
+  }
+
+  if (project.visualSchema.kind === 'krishimitra') {
+    const stages = [
+      { label: 'Input', value: 'Browser Speech-to-Text', note: 'Multilingual voice capture' },
+      { label: 'API Service', value: 'Python FastAPI + CI', note: 'Docker, Pytest & GitHub Actions' },
+      { label: 'Reasoning', value: 'Groq LLM APIs', note: 'Crop-disease & agri guidance' },
+      { label: 'Persistence', value: 'Supabase', note: 'Structured data storage' },
+      { label: 'Output', value: 'Browser Text-to-Speech', note: 'Conversational audio reply' },
+    ];
+
+    return (
+      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            Voice Pipeline · Architecture Schematic
+          </span>
+          <Mic className="w-4 h-4 text-cobalt-soft" />
+        </div>
+
+        <div className="space-y-3">
+          {stages.map((s, i) => (
+            <div key={s.label} className="flex items-center gap-3">
+              <span className="font-mono text-xs text-cobalt-soft w-6 shrink-0">0{i + 1}</span>
+              <div className="flex-1 border border-line-dark bg-ink px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-[0.12em] text-chalk-muted">
+                    {s.label}
+                  </p>
+                  <p className="text-[15px] font-medium text-chalk">{s.value}</p>
+                </div>
+                <span className="text-xs sm:text-[13px] font-mono text-chalk-soft">{s.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-6 pt-4 border-t border-line-dark text-xs font-mono text-chalk-muted">
+          Schematic combining verified FastAPI backend repo scaffold and resume architecture.
+        </p>
+      </div>
+    );
+  }
+
+  if (project.visualSchema.kind === 'ophelia') {
+    const blocks = [
+      { id: '01', label: 'Localization', detail: 'English + Indian languages (i18next)' },
+      { id: '02', label: 'Buyer Marketplace', detail: 'Emotional filters, search & craft stories' },
+      { id: '03', label: 'Artisan Studio', detail: 'Drag-and-drop uploads + Web Speech input' },
+      { id: '04', label: 'AI Helpers', detail: 'Description, story & marketing copy fns' },
+      { id: '05', label: 'Supabase Backend', detail: 'Auth, roles, analytics & Edge Functions' },
+    ];
+
+    return (
+      <div className="border border-line-dark bg-ink-soft p-6 sm:p-8 flex flex-col justify-between">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-line-dark">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
+            Platform Schematic · Ophelia AI
+          </span>
+          <div className="flex items-center gap-2 text-cobalt-soft">
+            <Globe className="w-4 h-4" />
+            <Sparkles className="w-4 h-4" />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {blocks.map((b) => (
+            <div
+              key={b.id}
+              className="border border-line-dark bg-ink px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-cobalt-soft">{b.id}</span>
+                <span className="text-[15px] font-medium text-chalk">{b.label}</span>
+              </div>
+              <span className="text-xs sm:text-[13px] font-mono text-chalk-soft pl-7 sm:pl-0">
+                {b.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-6 pt-4 border-t border-line-dark text-xs font-mono text-chalk-muted">
+          Illustration derived from ophelia-unbound-ai repository README.
         </p>
       </div>
     );

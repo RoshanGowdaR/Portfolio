@@ -54,11 +54,11 @@ export default function ContactSection() {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="pb-14 sm:pb-16">
           <Reveal variant="left" distance={36} duration={0.75}>
-            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/50 mb-5">
-              06 — Contact
+            <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt-soft font-medium mb-5">
+              07 — Contact
             </p>
           </Reveal>
           <Reveal variant="mask" delay={0.1} duration={0.95} distance={46}>
@@ -76,7 +76,7 @@ export default function ContactSection() {
           {/* Left: Direct Channels */}
           <div className="lg:col-span-5 space-y-8">
             <Reveal variant="left" delay={0.08} distance={38} duration={0.85}>
-              <p className="text-[15px] leading-[1.7] text-paper/70 max-w-md">
+              <p className="text-base sm:text-[17px] leading-[1.72] text-chalk-soft max-w-md">
                 Open to software engineering internships, entry-level full-stack or backend roles,
                 and thoughtful engineering collaborations. Reach out directly by email or connect on
                 GitHub and LinkedIn.
@@ -87,7 +87,7 @@ export default function ContactSection() {
               <Reveal variant="left" delay={0.16} distance={40} duration={0.82}>
                 <div className="py-5 flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
+                    <p className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
                       Email
                     </p>
                     <a
@@ -120,7 +120,7 @@ export default function ContactSection() {
 
               <Reveal variant="left" delay={0.24} distance={40} duration={0.82}>
                 <div className="py-5">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
+                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
                     Profiles
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-6">
@@ -148,10 +148,10 @@ export default function ContactSection() {
 
               <Reveal variant="left" delay={0.32} distance={40} duration={0.82}>
                 <div className="py-5">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
+                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-chalk-muted">
                     Base
                   </p>
-                  <p className="text-sm text-paper/80 mt-1">{PERSONAL_INFO.location}</p>
+                  <p className="text-[15px] text-chalk-soft mt-1">{PERSONAL_INFO.location}</p>
                 </div>
               </Reveal>
             </div>
@@ -181,7 +181,7 @@ export default function ContactSection() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Your name"
-                    className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-sm text-paper placeholder:text-paper/30 focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-base text-paper placeholder:text-chalk-muted focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -198,7 +198,7 @@ export default function ContactSection() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@example.com"
-                    className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-sm text-paper placeholder:text-paper/30 focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-base text-paper placeholder:text-chalk-muted focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export default function ContactSection() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell me a little about the role, team, or project..."
-                  className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-sm text-paper placeholder:text-paper/30 focus:outline-none transition-colors resize-none"
+                  className="w-full bg-transparent border-b border-line-dark focus:border-paper py-3 text-base text-paper placeholder:text-chalk-muted focus:outline-none transition-colors resize-none"
                 />
               </div>
 
@@ -249,7 +249,7 @@ export default function ContactSection() {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
 
-                <p className="text-[11px] font-mono text-paper/45 max-w-xs">
+                <p className="text-xs font-mono text-chalk-muted max-w-xs">
                   No backend mail server is connected — submitting prepares a pre-filled email in
                   your default mail app.
                 </p>

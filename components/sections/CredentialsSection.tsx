@@ -30,25 +30,25 @@ export default function CredentialsSection() {
       id="credentials"
       className="relative bg-paper-warm text-ink py-24 sm:py-32 border-t border-line-light overflow-x-clip"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20">
         {/* Header */}
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
             <div>
               <Reveal variant="left" distance={36} duration={0.75}>
-                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-4">
-                  05 — Education & Recognition
+                <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt font-medium mb-4">
+                  06 — Education & Recognition
                 </p>
               </Reveal>
               <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
-                <h2 className="text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+                <h2 className="text-[clamp(2.25rem,4.6vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
                   Academic foundation &{' '}
                   <span className="font-serif italic font-normal text-cobalt">verified</span> records
                 </h2>
               </Reveal>
             </div>
             <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
-              <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
+              <p className="max-w-sm text-base leading-relaxed text-ink-muted">
                 Every certificate title, date, and issuer below matches the actual document stored in
                 this repository.
               </p>
@@ -207,20 +207,20 @@ export default function CredentialsSection() {
                 duration={0.78}
               >
                 <div className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline group">
-                  <div className="md:col-span-2 text-[11px] font-mono text-ink-subtle">
+                  <div className="md:col-span-2 text-xs font-mono text-ink-subtle">
                     {cert.date}
                   </div>
                   <div className="md:col-span-5">
                     <button
                       type="button"
                       onClick={() => setActiveCert(cert)}
-                      className="text-left text-[15px] font-medium text-ink group-hover:text-cobalt transition-colors"
+                      className="text-left text-base font-medium text-ink group-hover:text-cobalt transition-colors"
                     >
                       {cert.title}
                     </button>
-                    <p className="text-xs font-mono text-ink-subtle mt-0.5">{cert.issuer}</p>
+                    <p className="text-xs sm:text-[13px] font-mono text-ink-subtle mt-1">{cert.issuer}</p>
                   </div>
-                  <div className="md:col-span-3 text-xs font-mono text-ink-muted">
+                  <div className="md:col-span-3 text-xs sm:text-[13px] font-mono text-ink-muted">
                     {cert.category}
                     {cert.badge ? ` · ${cert.badge}` : ''}
                   </div>
@@ -228,7 +228,7 @@ export default function CredentialsSection() {
                     <button
                       type="button"
                       onClick={() => setActiveCert(cert)}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-[0.12em] text-ink hover:text-cobalt transition-colors link-underline"
+                      className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.12em] text-ink hover:text-cobalt transition-colors link-underline"
                     >
                       <span>Preview</span>
                       <ArrowUpRight className="w-3 h-3" />
