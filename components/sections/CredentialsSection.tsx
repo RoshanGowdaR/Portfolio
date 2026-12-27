@@ -9,7 +9,7 @@ import {
   CertificateItem,
 } from '@/data/portfolioData';
 import CertificateViewerModal from '@/components/ui/CertificateViewerModal';
-import { HairlineRule, Reveal } from '@/components/ui/MotionPrimitives';
+import { Reveal, ScrollHairline } from '@/components/ui/MotionPrimitives';
 
 type CertFilter = 'All' | 'AWS' | 'Hackathons' | 'Internship & Workshops';
 
@@ -35,32 +35,32 @@ export default function CredentialsSection() {
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
             <div>
-              <Reveal variant="up" distance={16}>
+              <Reveal variant="left" distance={36} duration={0.75}>
                 <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-4">
                   05 — Education & Recognition
                 </p>
               </Reveal>
-              <Reveal variant="up" delay={0.08} distance={26}>
+              <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
                 <h2 className="text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
                   Academic foundation &{' '}
                   <span className="font-serif italic font-normal text-cobalt">verified</span> records
                 </h2>
               </Reveal>
             </div>
-            <Reveal variant="up" delay={0.14} distance={18}>
+            <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
               <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
                 Every certificate title, date, and issuer below matches the actual document stored in
                 this repository.
               </p>
             </Reveal>
           </div>
-          <HairlineRule className="bg-line-light" />
+          <ScrollHairline className="bg-line-light" />
         </div>
 
         {/* Education Band */}
         <div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16">
-            <Reveal variant="left" distance={20} className="lg:col-span-4">
+            <Reveal variant="left" distance={40} duration={0.85} className="lg:col-span-4">
               <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-cobalt">
                 Education
               </p>
@@ -72,38 +72,47 @@ export default function CredentialsSection() {
               </p>
             </Reveal>
 
-            <Reveal variant="up" delay={0.1} distance={22} className="lg:col-span-8 space-y-5">
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-                  {PERSONAL_INFO.education.institution}
-                </h3>
-                <p className="text-base text-ink-muted mt-1">{PERSONAL_INFO.education.degree}</p>
-              </div>
+            <div className="lg:col-span-8 space-y-5">
+              <Reveal variant="right" delay={0.1} distance={38} duration={0.85}>
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                    {PERSONAL_INFO.education.institution}
+                  </h3>
+                  <p className="text-base text-ink-muted mt-1">{PERSONAL_INFO.education.degree}</p>
+                </div>
+              </Reveal>
 
               <div className="pt-4 border-t border-line-light">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle mb-3">
-                  Relevant Coursework
-                </p>
+                <Reveal variant="up" delay={0.18} distance={24} duration={0.75}>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-subtle mb-3">
+                    Relevant Coursework
+                  </p>
+                </Reveal>
                 <div className="flex flex-wrap gap-2">
-                  {PERSONAL_INFO.education.coursework.map((course) => (
-                    <span
+                  {PERSONAL_INFO.education.coursework.map((course, idx) => (
+                    <Reveal
                       key={course}
-                      className="text-xs font-mono px-2.5 py-1 border border-line-light bg-paper text-ink-muted"
+                      variant="up"
+                      delay={0.22 + idx * 0.06}
+                      distance={22}
+                      duration={0.7}
                     >
-                      {course}
-                    </span>
+                      <span className="inline-block text-xs font-mono px-2.5 py-1 border border-line-light bg-paper text-ink-muted">
+                        {course}
+                      </span>
+                    </Reveal>
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
-          <HairlineRule className="bg-line-light" />
+          <ScrollHairline className="bg-line-light" />
         </div>
 
         {/* Honors & Research */}
         <div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16">
-            <Reveal variant="left" distance={20} className="lg:col-span-4">
+            <Reveal variant="left" distance={40} duration={0.85} className="lg:col-span-4">
               <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-cobalt">
                 Achievements & Research
               </p>
@@ -114,7 +123,13 @@ export default function CredentialsSection() {
 
             <div className="lg:col-span-8 divide-y divide-line-light border-y border-line-light">
               {HONORS.map((honor, idx) => (
-                <Reveal key={honor.id} variant="up" delay={idx * 0.08} distance={20}>
+                <Reveal
+                  key={honor.id}
+                  variant="up"
+                  delay={0.08 + idx * 0.14}
+                  distance={40}
+                  duration={0.85}
+                >
                   <div className="py-6 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.12em] text-ink-subtle">
                       <span className="text-cobalt">{honor.label}</span>
@@ -132,13 +147,13 @@ export default function CredentialsSection() {
               ))}
             </div>
           </div>
-          <HairlineRule className="bg-line-light" />
+          <ScrollHairline className="bg-line-light" />
         </div>
 
         {/* Verified Certificates Archive */}
         <div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-            <Reveal variant="up" distance={18}>
+            <Reveal variant="mask" duration={0.9} distance={38}>
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-cobalt mb-2">
                   Certificate Archive ({CERTIFICATES.length})
@@ -150,7 +165,7 @@ export default function CredentialsSection() {
             </Reveal>
 
             {/* Filter tabs */}
-            <Reveal variant="up" delay={0.08} distance={14}>
+            <Reveal variant="right" delay={0.14} distance={32} duration={0.8}>
               <div
                 className="flex flex-wrap items-center gap-1.5"
                 role="tablist"
@@ -187,8 +202,9 @@ export default function CredentialsSection() {
               <Reveal
                 key={cert.id}
                 variant="up"
-                delay={Math.min(idx * 0.04, 0.24)}
-                distance={14}
+                delay={Math.min(idx * 0.06, 0.36)}
+                distance={32}
+                duration={0.78}
               >
                 <div className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline group">
                   <div className="md:col-span-2 text-[11px] font-mono text-ink-subtle">

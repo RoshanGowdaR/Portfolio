@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ABOUT_NARRATIVE, PERSONAL_INFO } from '@/data/portfolioData';
-import { HairlineRule, Reveal } from '@/components/ui/MotionPrimitives';
+import { Reveal, ScrollHairline } from '@/components/ui/MotionPrimitives';
 
 export default function AboutSection() {
   const quickFacts = [
@@ -38,12 +38,12 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left Column: Kicker & Editorial Heading */}
           <div className="lg:col-span-5">
-            <Reveal variant="up" distance={16}>
+            <Reveal variant="left" distance={36} duration={0.75}>
               <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-5">
                 02 — About
               </p>
             </Reveal>
-            <Reveal variant="up" delay={0.08} distance={26}>
+            <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
               <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
                 {ABOUT_NARRATIVE.headlineLead}{' '}
                 <span className="font-serif italic font-normal text-cobalt">
@@ -55,14 +55,15 @@ export default function AboutSection() {
 
             {/* Hairline Fact Ledger */}
             <div className="mt-10">
-              <HairlineRule className="bg-line-light" delay={0.12} />
+              <ScrollHairline className="bg-line-light" />
               <dl className="divide-y divide-line-light border-b border-line-light">
                 {quickFacts.map((fact, idx) => (
                   <Reveal
                     key={fact.label}
                     variant="left"
-                    delay={0.06 * idx}
-                    distance={16}
+                    delay={0.08 + idx * 0.08}
+                    distance={36}
+                    duration={0.8}
                   >
                     <div className="py-3.5 grid grid-cols-12 gap-3 items-baseline">
                       <dt className="col-span-4 text-[11px] font-mono uppercase tracking-[0.12em] text-ink-subtle">
@@ -79,7 +80,7 @@ export default function AboutSection() {
           {/* Right Column: Authentic Narrative */}
           <div className="lg:col-span-7 lg:pt-10 space-y-6 max-w-2xl lg:max-w-none">
             {ABOUT_NARRATIVE.paragraphs.map((para, i) => (
-              <Reveal key={i} variant="up" delay={0.1 + i * 0.08} distance={22}>
+              <Reveal key={i} variant="up" delay={0.12 + i * 0.14} distance={42} duration={0.88}>
                 <p
                   className={
                     i === 0
@@ -94,10 +95,16 @@ export default function AboutSection() {
 
             {/* Approach Strip */}
             <div className="pt-8 mt-8">
-              <HairlineRule className="bg-line-light mb-8" delay={0.12} />
+              <ScrollHairline className="bg-line-light mb-8" />
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 {pillars.map((pillar, i) => (
-                  <Reveal key={pillar.title} variant="up" delay={0.1 + i * 0.08} distance={20}>
+                  <Reveal
+                    key={pillar.title}
+                    variant="up"
+                    delay={0.1 + i * 0.12}
+                    distance={44}
+                    duration={0.85}
+                  >
                     <div>
                       <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-cobalt mb-2">
                         {pillar.title}

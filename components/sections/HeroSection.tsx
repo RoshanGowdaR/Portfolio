@@ -1,21 +1,35 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { ParallaxDrift } from '@/components/ui/MotionPrimitives';
 
 interface HeroSectionProps {
   onOpenCvModal: () => void;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.16, 1, 0.36, 1] as const;
 
 export default function HeroSection({ onOpenCvModal }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+
+  // Noticeable continuous scroll-linked motion exiting the hero
+  const headlineY = useTransform(smooth, [0, 1], [0, -56]);
+  const portraitY = useTransform(smooth, [0, 1], [0, 108]);
+  const portraitScale = useTransform(smooth, [0, 1], [1, 0.92]);
+  const focusStripY = useTransform(smooth, [0, 1], [0, 28]);
+
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="relative bg-paper text-ink pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-20 overflow-x-clip"
     >
@@ -40,7 +54,10 @@ export default function HeroSection({ onOpenCvModal }: HeroSectionProps) {
         {/* Main Asymmetric Editorial Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 sm:pt-14 pb-12 sm:pb-16 items-end">
           {/* Left Column: Headline + Narrative + CTAs */}
-          <div className="lg:col-span-8 flex flex-col">
+          <motion.div
+            style={{ y: prefersReduced ? 0 : headlineY }}
+            className="lg:col-span-8 flex flex-col"
+          >
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -127,41 +144,45 @@ export default function HeroSection({ onOpenCvModal }: HeroSectionProps) {
                 <span>{PERSONAL_INFO.email}</span>
               </a>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Archival Portrait Frame with subtle scroll-linked drift */}
+          {/* Right Column: Archival Portrait Frame with noticeable scroll-linked parallax + scale */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
+            transition={{ duration: 0.85, delay: 0.14, ease: EASE }}
+            style={{
+              y: prefersReduced ? 0 : portraitY,
+              scale: prefersReduced ? 1 : portraitScale,
+              willChange: prefersReduced ? 'auto' : 'transform',
+            }}
             className="lg:col-span-4 flex lg:justify-end"
           >
-            <ParallaxDrift offsetY={[0, 34]} className="w-full max-w-[300px] sm:max-w-[340px]">
-              <figure className="w-full border border-line-light bg-white p-3">
-                <div className="relative aspect-[4/4.3] w-full bg-white overflow-hidden">
-                  <Image
-                    src={PERSONAL_INFO.avatarUrl}
-                    alt="Portrait of Roshan Gowda RM"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 340px, 320px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="mt-3 pt-3 border-t border-line-light flex items-center justify-between gap-2 text-[11px] font-mono text-ink-subtle">
-                  <span className="text-ink font-medium">{PERSONAL_INFO.shortName}</span>
-                  <span>Hassan, IN</span>
-                </figcaption>
-              </figure>
-            </ParallaxDrift>
+            <figure className="w-full max-w-[300px] sm:max-w-[340px] border border-line-light bg-white p-3">
+              <div className="relative aspect-[4/4.3] w-full bg-white overflow-hidden">
+                <Image
+                  src={PERSONAL_INFO.avatarUrl}
+                  alt="Portrait of Roshan Gowda RM"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 340px, 320px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-3 pt-3 border-t border-line-light flex items-center justify-between gap-2 text-[11px] font-mono text-ink-subtle">
+                <span className="text-ink font-medium">{PERSONAL_INFO.shortName}</span>
+                <span>Hassan, IN</span>
+              </figcaption>
+            </figure>
           </motion.div>
         </div>
 
         {/* Bottom 4-Column Engineering Focus Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
+          transition={{ duration: 0.75, delay: 0.26, ease: EASE }}
+          style={{ y: prefersReduced ? 0 : focusStripY }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-line-light divide-y sm:divide-y-0 sm:gap-y-6 lg:gap-y-0 sm:grid-rows-2 lg:grid-rows-1 pt-6 sm:pt-8"
         >
           {PERSONAL_INFO.focusAreas.map((area, idx) => (

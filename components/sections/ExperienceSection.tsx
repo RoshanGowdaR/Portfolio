@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { EXPERIENCES, CERTIFICATES, CertificateItem } from '@/data/portfolioData';
 import CertificateViewerModal from '@/components/ui/CertificateViewerModal';
-import { HairlineRule, Reveal } from '@/components/ui/MotionPrimitives';
+import { Reveal, ScrollHairline, ScrollTimelineRail } from '@/components/ui/MotionPrimitives';
 
 export default function ExperienceSection() {
   const [viewerCert, setViewerCert] = useState<CertificateItem | null>(null);
@@ -23,34 +23,47 @@ export default function ExperienceSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
           <div>
-            <Reveal variant="up" distance={16}>
+            <Reveal variant="left" distance={36} duration={0.75}>
               <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-subtle mb-4">
                 03 — Experience
               </p>
             </Reveal>
-            <Reveal variant="up" delay={0.08} distance={26}>
+            <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
               <h2 className="text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
                 Work <span className="font-serif italic font-normal text-cobalt">history</span>
               </h2>
             </Reveal>
           </div>
-          <Reveal variant="up" delay={0.14} distance={18}>
+          <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
-              Verified internship experience sourced directly from resume and signed completion certificate.
+              Verified internship experience sourced directly from resume and signed completion
+              certificate.
             </p>
           </Reveal>
         </div>
-        <HairlineRule className="bg-line-light" />
+        <ScrollHairline className="bg-line-light" />
 
-        {/* Experience Ledger */}
-        <div className="divide-y divide-line-light border-b border-line-light">
+        {/* Experience Ledger with scroll-driven vertical timeline rail */}
+        <ScrollTimelineRail className="sm:pl-10 divide-y divide-line-light border-b border-line-light">
           {EXPERIENCES.map((exp) => (
             <article
               key={`${exp.company}-${exp.period}`}
-              className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+              className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative"
             >
+              {/* Timeline marker dot */}
+              <span
+                aria-hidden="true"
+                className="hidden sm:block absolute -left-[45px] top-16 w-2.5 h-2.5 bg-cobalt"
+              />
+
               {/* Date & Company Meta */}
-              <Reveal variant="left" delay={0.06} distance={22} className="lg:col-span-4 space-y-2">
+              <Reveal
+                variant="left"
+                delay={0.08}
+                distance={42}
+                duration={0.88}
+                className="lg:col-span-4 space-y-2"
+              >
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
                   {exp.period}
                 </p>
@@ -77,7 +90,7 @@ export default function ExperienceSection() {
 
               {/* Responsibilities */}
               <div className="lg:col-span-8 space-y-6">
-                <Reveal variant="up" delay={0.12} distance={20}>
+                <Reveal variant="right" delay={0.14} distance={40} duration={0.85}>
                   <p className="text-base sm:text-lg leading-[1.65] text-ink">{exp.summary}</p>
                 </Reveal>
 
@@ -87,8 +100,9 @@ export default function ExperienceSection() {
                       key={idx}
                       as="li"
                       variant="up"
-                      delay={0.08 + idx * 0.07}
-                      distance={18}
+                      delay={0.12 + idx * 0.1}
+                      distance={36}
+                      duration={0.8}
                       className="py-4 flex items-baseline gap-4 text-sm sm:text-[15px] leading-relaxed text-ink-muted"
                     >
                       <span className="font-mono text-[11px] text-ink-subtle shrink-0">
@@ -99,7 +113,7 @@ export default function ExperienceSection() {
                   ))}
                 </ul>
 
-                <Reveal variant="up" delay={0.18} distance={14}>
+                <Reveal variant="up" delay={0.28} distance={28} duration={0.8}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-ink-subtle mr-2">
                       Tools:
@@ -117,7 +131,7 @@ export default function ExperienceSection() {
               </div>
             </article>
           ))}
-        </div>
+        </ScrollTimelineRail>
       </div>
 
       <CertificateViewerModal certificate={viewerCert} onClose={() => setViewerCert(null)} />

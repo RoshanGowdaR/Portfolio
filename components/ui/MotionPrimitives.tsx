@@ -9,7 +9,10 @@ import {
   useTransform,
 } from 'framer-motion';
 
-export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+/** Smooth, expressive editorial deceleration curve (clearly readable glide). */
+export const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+const SCROLL_SPRING = { stiffness: 120, damping: 24, restDelta: 0.001 } as const;
 
 /**
  * Top hairline scroll progress bar driven continuously by page scroll position.
@@ -18,18 +21,21 @@ export function ScrollProgressBar() {
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
+    stiffness: 220,
+    damping: 30,
     restDelta: 0.001,
   });
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent"
+      className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-transparent"
       aria-hidden="true"
     >
       <motion.div
-        style={{ scaleX: prefersReduced ? scrollYProgress : scaleX, transformOrigin: '0% 50%' }}
+        style={{
+          scaleX: prefersReduced ? scrollYProgress : scaleX,
+          transformOrigin: '0% 50%',
+        }}
         className="h-full w-full bg-cobalt"
       />
     </div>
@@ -37,66 +43,49 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Hook that triggers reveal when an element enters the viewport OR has already
- * been scrolled past (prevents elements staying stuck invisible on fast jumps
- * or anchor navigation).
+ * Tracks viewport entry clearly inside the visible screen (86% down viewport)
+ * so visitors actually see the animation unfold rather than finishing off-screen.
+ * Also safely guarantees any element scrolled past (rect.bottom < 0) is revealed.
+ * When `replay` is true, elements gracefully reset when scrolled well below the fold.
  */
-function useRevealOnScroll(ref: React.RefObject<HTMLElement | null>, threshold = 0.08) {
-  const [revealed, setRevealed] = useState(false);
+function useScrollVisibility(
+  ref: React.RefObject<HTMLElement | null>,
+  {
+    triggerRatio = 0.86,
+    replay = false,
+  }: { triggerRatio?: number; replay?: boolean } = {}
+) {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (revealed) return;
     const node = ref.current;
     if (!node) return;
 
-    const checkPosition = () => {
+    const evaluate = () => {
       const rect = node.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      // Reveal when entering viewport or already scrolled past above fold
-      if (rect.top <= vh * 0.96) {
-        setRevealed(true);
-        return true;
-      }
-      return false;
-    };
-
-    if (checkPosition()) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
-            setRevealed(true);
-            observer.disconnect();
-            return;
-          }
-        }
-      },
-      { threshold, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    observer.observe(node);
-
-    const onScrollOrResize = () => {
-      if (checkPosition()) {
-        observer.disconnect();
+      // Already scrolled past or clearly inside visible viewport zone
+      if (rect.top <= vh * triggerRatio || rect.bottom <= 0) {
+        setVisible(true);
+      } else if (replay && rect.top > vh * 1.08) {
+        setVisible(false);
       }
     };
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    evaluate();
 
+    window.addEventListener('scroll', evaluate, { passive: true });
+    window.addEventListener('resize', evaluate, { passive: true });
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
+      window.removeEventListener('scroll', evaluate);
+      window.removeEventListener('resize', evaluate);
     };
-  }, [ref, revealed, threshold]);
+  }, [ref, triggerRatio, replay]);
 
-  return revealed;
+  return visible;
 }
 
-type RevealVariant = 'up' | 'left' | 'right' | 'plate';
+type RevealVariant = 'up' | 'left' | 'right' | 'plate' | 'mask';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -106,24 +95,52 @@ interface RevealProps {
   variant?: RevealVariant;
   as?: 'div' | 'article' | 'header' | 'p' | 'h2' | 'h3' | 'li' | 'figure';
   distance?: number;
+  replay?: boolean;
+  triggerRatio?: number;
 }
 
 /**
- * Editorial scroll-triggered reveal with guaranteed fast-scroll safety and
- * reduced-motion support (never leaves content hidden).
+ * Noticeable editorial scroll reveal with distinct directions, scale plates,
+ * and optional masked text rise. Fully respects prefers-reduced-motion.
  */
 export function Reveal({
   children,
   className,
   delay = 0,
-  duration = 0.65,
+  duration = 0.85,
   variant = 'up',
   as = 'div',
-  distance = 28,
+  distance = 44,
+  replay = false,
+  triggerRatio = 0.86,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const revealed = useRevealOnScroll(ref);
+  const visible = useScrollVisibility(ref, { triggerRatio, replay });
   const prefersReduced = useReducedMotion();
+
+  if (variant === 'mask') {
+    const hiddenMask = prefersReduced
+      ? { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' }
+      : { opacity: 0, y: Math.min(distance, 42), clipPath: 'inset(0% 0% 100% 0%)' };
+    const shownMask = { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' };
+
+    return (
+      <div ref={ref} className={className}>
+        <motion.div
+          initial={hiddenMask}
+          animate={visible || prefersReduced ? shownMask : hiddenMask}
+          transition={{
+            duration: prefersReduced ? 0 : duration,
+            delay: prefersReduced ? 0 : delay,
+            ease: EDITORIAL_EASE,
+          }}
+          style={{ willChange: visible ? 'auto' : 'transform, opacity, clip-path' }}
+        >
+          {children}
+        </motion.div>
+      </div>
+    );
+  }
 
   const hiddenState = (() => {
     if (prefersReduced) {
@@ -135,7 +152,7 @@ export function Reveal({
       case 'right':
         return { opacity: 0, x: distance, y: 0, scale: 1 };
       case 'plate':
-        return { opacity: 0, x: 0, y: distance + 6, scale: 0.975 };
+        return { opacity: 0, x: 0, y: distance + 12, scale: 0.93 };
       case 'up':
       default:
         return { opacity: 0, x: 0, y: distance, scale: 1 };
@@ -143,25 +160,24 @@ export function Reveal({
   })();
 
   const visibleState = { opacity: 1, x: 0, y: 0, scale: 1 };
-
   const MotionTag = motion[as] as typeof motion.div;
 
   return (
     <MotionTag
       ref={ref}
       initial={hiddenState}
-      animate={revealed || prefersReduced ? visibleState : hiddenState}
+      animate={visible || prefersReduced ? visibleState : hiddenState}
       transition={{
         duration: prefersReduced ? 0 : duration,
         delay: prefersReduced ? 0 : delay,
         ease: EDITORIAL_EASE,
         opacity: {
-          duration: prefersReduced ? 0 : Math.min(duration * 0.72, 0.48),
+          duration: prefersReduced ? 0 : duration * 0.85,
           delay: prefersReduced ? 0 : delay,
-          ease: 'easeOut',
+          ease: [0.25, 0.1, 0.25, 1],
         },
       }}
-      style={{ willChange: revealed ? 'auto' : 'transform, opacity' }}
+      style={{ willChange: visible ? 'auto' : 'transform, opacity' }}
       className={className}
     >
       {children}
@@ -173,16 +189,20 @@ interface ParallaxDriftProps {
   children: React.ReactNode;
   className?: string;
   offsetY?: [number, number];
+  offsetX?: [number, number];
+  scaleRange?: [number, number, number];
 }
 
 /**
- * Subtle continuous scroll-linked vertical parallax tied to an element's
- * progress through the viewport. Disabled cleanly under prefers-reduced-motion.
+ * Noticeable spring-smoothed scroll-linked parallax + optional scale tied
+ * continuously to the element's progress through the viewport.
  */
 export function ParallaxDrift({
   children,
   className,
-  offsetY = [22, -22],
+  offsetY = [56, -56],
+  offsetX,
+  scaleRange,
 }: ParallaxDriftProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();
@@ -190,39 +210,102 @@ export function ParallaxDrift({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], offsetY);
+
+  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
+  const y = useTransform(smoothProgress, [0, 1], offsetY);
+  const x = useTransform(smoothProgress, [0, 1], offsetX ?? [0, 0]);
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.45, 1],
+    scaleRange ?? [1, 1, 1]
+  );
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y: prefersReduced ? 0 : y }}>{children}</motion.div>
+      <motion.div
+        style={{
+          y: prefersReduced ? 0 : y,
+          x: prefersReduced ? 0 : offsetX ? x : 0,
+          scale: prefersReduced ? 1 : scaleRange ? scale : 1,
+          willChange: prefersReduced ? 'auto' : 'transform',
+        }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }
 
 /**
- * Animated horizontal hairline rule that draws cleanly from left to right
- * when scrolled into view.
+ * Continuous scroll-driven horizontal hairline rule whose scaleX tracks actual
+ * scroll progress as the divider crosses the viewport.
  */
-export function HairlineRule({
+export function ScrollHairline({
   className = 'bg-line-light',
-  delay = 0,
 }: {
   className?: string;
-  delay?: number;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const revealed = useRevealOnScroll(ref, 0.01);
   const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.95', 'end 0.35'],
+  });
+  const scaleX = useSpring(scrollYProgress, SCROLL_SPRING);
 
   return (
-    <div ref={ref} className="overflow-hidden w-full h-px" aria-hidden="true">
+    <div
+      ref={ref}
+      className="overflow-hidden w-full h-px bg-transparent relative"
+      aria-hidden="true"
+    >
       <motion.div
-        initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
-        animate={revealed || prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
-        transition={{ duration: prefersReduced ? 0 : 0.85, delay, ease: EDITORIAL_EASE }}
-        style={{ transformOrigin: '0% 50%' }}
+        style={{
+          scaleX: prefersReduced ? 1 : scaleX,
+          transformOrigin: '0% 50%',
+        }}
         className={`w-full h-full ${className}`}
       />
     </div>
   );
 }
+
+/**
+ * Scroll-driven vertical timeline rail used in the Experience section.
+ */
+export function ScrollTimelineRail({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.82', 'end 0.55'],
+  });
+  const scaleY = useSpring(scrollYProgress, SCROLL_SPRING);
+
+  return (
+    <div ref={ref} className={`relative ${className}`}>
+      <div
+        className="hidden sm:block absolute left-0 top-0 bottom-0 w-px bg-line-light"
+        aria-hidden="true"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{
+          scaleY: prefersReduced ? 1 : scaleY,
+          transformOrigin: '50% 0%',
+        }}
+        className="hidden sm:block absolute left-0 top-0 bottom-0 w-[2px] -ml-[0.5px] bg-cobalt"
+      />
+      {children}
+    </div>
+  );
+}
+
+/** Keep legacy alias for convenience */
+export const HairlineRule = ScrollHairline;

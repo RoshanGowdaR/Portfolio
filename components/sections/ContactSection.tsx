@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { HairlineRule, Reveal } from '@/components/ui/MotionPrimitives';
+import { Reveal, ScrollHairline } from '@/components/ui/MotionPrimitives';
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -56,12 +56,12 @@ export default function ContactSection() {
 
       <div className="relative max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="pb-14 sm:pb-16">
-          <Reveal variant="up" distance={16}>
+          <Reveal variant="left" distance={36} duration={0.75}>
             <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-paper/50 mb-5">
               06 — Contact
             </p>
           </Reveal>
-          <Reveal variant="up" delay={0.08} distance={28}>
+          <Reveal variant="mask" delay={0.1} duration={0.95} distance={46}>
             <h2 className="text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-paper max-w-4xl">
               Let&rsquo;s build something{' '}
               <span className="font-serif italic font-normal text-cobalt-soft">
@@ -70,12 +70,12 @@ export default function ContactSection() {
             </h2>
           </Reveal>
         </div>
-        <HairlineRule className="bg-line-dark" />
+        <ScrollHairline className="bg-line-dark" />
 
         <div className="pt-12 sm:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left: Direct Channels */}
           <div className="lg:col-span-5 space-y-8">
-            <Reveal variant="up" delay={0.08} distance={20}>
+            <Reveal variant="left" delay={0.08} distance={38} duration={0.85}>
               <p className="text-[15px] leading-[1.7] text-paper/70 max-w-md">
                 Open to software engineering internships, entry-level full-stack or backend roles,
                 and thoughtful engineering collaborations. Reach out directly by email or connect on
@@ -84,7 +84,7 @@ export default function ContactSection() {
             </Reveal>
 
             <div className="divide-y divide-line-dark border-y border-line-dark">
-              <Reveal variant="left" delay={0.12} distance={18}>
+              <Reveal variant="left" delay={0.16} distance={40} duration={0.82}>
                 <div className="py-5 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
@@ -118,7 +118,7 @@ export default function ContactSection() {
                 </div>
               </Reveal>
 
-              <Reveal variant="left" delay={0.18} distance={18}>
+              <Reveal variant="left" delay={0.24} distance={40} duration={0.82}>
                 <div className="py-5">
                   <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
                     Profiles
@@ -146,7 +146,7 @@ export default function ContactSection() {
                 </div>
               </Reveal>
 
-              <Reveal variant="left" delay={0.24} distance={18}>
+              <Reveal variant="left" delay={0.32} distance={40} duration={0.82}>
                 <div className="py-5">
                   <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-paper/45">
                     Base
@@ -158,7 +158,13 @@ export default function ContactSection() {
           </div>
 
           {/* Right: Honest Mailto-Backed Composer */}
-          <Reveal variant="up" delay={0.14} distance={24} className="lg:col-span-7">
+          <Reveal
+            variant="up"
+            delay={0.18}
+            distance={52}
+            duration={0.92}
+            className="lg:col-span-7"
+          >
             <form onSubmit={handleComposeMailto} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
