@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Credentials', href: '#credentials' },
+  { label: 'Hobbies', href: '#hobbies' },
 ];
 
 export default function Navbar({ onOpenCvModal }: NavbarProps) {

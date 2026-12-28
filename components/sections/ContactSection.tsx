@@ -58,7 +58,7 @@ export default function ContactSection() {
         <div className="pb-14 sm:pb-16">
           <Reveal variant="left" distance={36} duration={0.75}>
             <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt-soft font-medium mb-5">
-              07 — Contact
+              08 — Contact
             </p>
           </Reveal>
           <Reveal variant="mask" delay={0.1} duration={0.95} distance={46}>

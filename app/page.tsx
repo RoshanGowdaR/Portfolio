@@ -10,6 +10,7 @@ import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
 import SkillsSection from '@/components/sections/SkillsSection';
 import CredentialsSection from '@/components/sections/CredentialsSection';
+import TravelSection from '@/components/sections/TravelSection';
 import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/sections/Footer';
 import CvPreviewModal from '@/components/ui/CvPreviewModal';
@@ -32,6 +33,7 @@ export default function Home() {
           <ExperienceSection />
           <SkillsSection />
           <CredentialsSection />
+          <TravelSection />
           <ContactSection />
         </main>
 

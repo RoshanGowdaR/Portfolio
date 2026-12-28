@@ -5,6 +5,11 @@ export interface JourneyPhoto {
   alt: string;
   caption: string;
   aspect: 'wide' | 'standard' | 'portrait';
+  /** Use 'contain' for certificates/documents so no text or badge is cropped */
+  fit?: 'cover' | 'contain';
+  /** Optional photo source attribution */
+  source?: string;
+  sourceUrl?: string;
   /** Set true only when the real photograph exists in public/ */
   available: boolean;
 }
@@ -38,22 +43,38 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     ],
     photos: [
       {
+        id: 'mce-campus',
+        src: '/images/journey/mce-campus-01.webp',
+        filename: 'mce-campus-01.webp',
+        alt: 'Malnad College of Engineering main campus building in Hassan',
+        caption: 'Malnad College of Engineering, Hassan — Main Campus',
+        aspect: 'wide',
+        fit: 'cover',
+        source: 'Official MCE Hassan Gallery',
+        sourceUrl: 'https://www.mcehassan.ac.in/home/Gallery_College',
+        available: true,
+      },
+      {
+        id: 'mce-library',
+        src: '/images/journey/mce-library-01.webp',
+        filename: 'mce-library-01.webp',
+        alt: 'Central Library and Information Centre at Malnad College of Engineering, Hassan',
+        caption: 'Central Library and Information Centre — MCE Hassan',
+        aspect: 'standard',
+        fit: 'cover',
+        source: 'Official MCE Hassan Website',
+        sourceUrl: 'https://www.mcehassan.ac.in/',
+        available: true,
+      },
+      {
         id: 'mce-profile',
         src: '/profile.jpg',
         filename: 'profile.jpg',
         alt: 'Studio portrait of Roshan Gowda RM',
         caption: 'Roshan Gowda RM — B.E. CSE, Class of 2027',
         aspect: 'standard',
+        fit: 'cover',
         available: true,
-      },
-      {
-        id: 'mce-campus',
-        src: '/images/journey/mce-campus-01.jpg',
-        filename: 'mce-campus-01.jpg',
-        alt: 'Malnad College of Engineering campus in Hassan',
-        caption: 'Add campus photo at public/images/journey/mce-campus-01.jpg',
-        aspect: 'standard',
-        available: false,
       },
     ],
   },
@@ -107,30 +128,22 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     ],
     photos: [
       {
-        id: 'neuronex-award',
-        src: '/images/journey/neuronex-award-01.jpg',
-        filename: 'neuronex-award-01.jpg',
-        alt: 'Receiving 1st Place at NeuroNex 2026 Hackathon',
-        caption: 'Add award photo at public/images/journey/neuronex-award-01.jpg',
-        aspect: 'standard',
-        available: false,
-      },
-      {
         id: 'neuronex-team',
         src: '/images/journey/neuronex-team-02.jpg',
         filename: 'neuronex-team-02.jpg',
         alt: '24-hour build sprint during NeuroNex 2026',
-        caption: 'Add hackathon sprint photo at public/images/journey/neuronex-team-02.jpg',
+        caption: 'Add hackathon team/build photo at public/images/journey/neuronex-team-02.jpg',
         aspect: 'standard',
         available: false,
       },
       {
-        id: 'quizoff-cert',
-        src: "/certificates/Hackthons Certificates/India's Biggest QUIZ Certificate.jpeg",
-        filename: "India's Biggest QUIZ Certificate.jpeg",
-        alt: "QuizOff 2026: India's Biggest AI Quiz certificate",
-        caption: 'Verified QuizOff 2026 AI Quiz Participation Certificate (Unstop)',
-        aspect: 'wide',
+        id: 'neuronex-award',
+        src: '/images/journey/neuronex-award-01.webp',
+        filename: 'neuronex-award-01.webp',
+        alt: 'NeuroNex 1st Place Certificate of Achievement awarded to Roshan Gowda RM by Rajeev Institute of Technology',
+        caption: 'NeuroNex 1st Place Certificate of Achievement — RIT Hassan',
+        aspect: 'standard',
+        fit: 'contain',
         available: true,
       },
     ],

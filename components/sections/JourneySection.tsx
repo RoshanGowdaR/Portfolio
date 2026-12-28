@@ -198,12 +198,16 @@ export default function JourneySection() {
                             className={spanWide ? 'sm:col-span-2' : ''}
                           >
                             {photo.available ? (
-                              <figure className="group border border-line-light bg-white p-3">
+                              <figure className="group border border-line-light bg-white p-3 h-full flex flex-col">
                                 <button
                                   type="button"
                                   onClick={() => openPhoto(photo)}
                                   className={`relative block w-full overflow-hidden bg-paper-soft focus-visible:outline-2 focus-visible:outline-cobalt ${
-                                    spanWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                                    spanWide
+                                      ? 'aspect-[3/2]'
+                                      : photo.fit === 'contain'
+                                      ? 'aspect-[1024/723] bg-white'
+                                      : 'aspect-[4/3]'
                                   }`}
                                   aria-label={`View larger image: ${photo.alt}`}
                                 >
@@ -216,15 +220,33 @@ export default function JourneySection() {
                                         ? '(max-width: 1024px) 100vw, 900px'
                                         : '(max-width: 640px) 100vw, 440px'
                                     }
-                                    className="object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                                    className={`transition-transform duration-500 ease-editorial group-hover:scale-[1.03] ${
+                                      photo.fit === 'contain'
+                                        ? 'object-contain'
+                                        : 'object-cover object-top'
+                                    }`}
                                   />
                                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink/85 text-paper text-xs font-mono opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                                     <Expand className="w-3.5 h-3.5" />
                                     <span>View</span>
                                   </span>
                                 </button>
-                                <figcaption className="mt-3 pt-3 border-t border-line-light flex items-center justify-between gap-2 text-xs sm:text-[13px] font-mono text-ink-subtle">
+                                <figcaption className="mt-3 pt-3 border-t border-line-light flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] font-mono text-ink-subtle">
                                   <span>{photo.caption}</span>
+                                  {photo.source && (
+                                    photo.sourceUrl ? (
+                                      <a
+                                        href={photo.sourceUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-cobalt hover:underline underline-offset-2 shrink-0"
+                                      >
+                                        {photo.source}
+                                      </a>
+                                    ) : (
+                                      <span className="shrink-0">{photo.source}</span>
+                                    )
+                                  )}
                                 </figcaption>
                               </figure>
                             ) : (
