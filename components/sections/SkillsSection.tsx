@@ -1,73 +1,87 @@
 'use client';
 
 import React from 'react';
-import SectionHeading from '@/components/ui/SectionHeading';
-import { SKILL_CATEGORIES } from '@/data/portfolioData';
+import { SKILL_GROUPS } from '@/data/portfolioData';
+import { Reveal, ScrollHairline } from '@/components/ui/MotionPrimitives';
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeading
-          badge="Technical Competencies"
-          title="Production"
-          highlightText="Stack"
-          subtitle="Engineering toolsets tested across production Docker microservices, RAG retrieval pipelines, and hackathon deadlines."
-        />
+    <section
+      id="skills"
+      className="relative bg-paper text-ink py-24 sm:py-32 border-t border-line-light overflow-x-clip"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+          <div>
+            <Reveal variant="left" distance={36} duration={0.75}>
+              <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt font-medium mb-4">
+                05 — Technical Stack
+              </p>
+            </Reveal>
+            <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+                Tools &{' '}
+                <span className="font-serif italic font-normal text-cobalt">disciplines</span>
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
+            <p className="max-w-sm text-base leading-relaxed text-ink-muted">
+              Grouped strictly from technologies verified across my resumes, internship, and
+              documented project implementations.
+            </p>
+          </Reveal>
+        </div>
+        <ScrollHairline className="bg-line-light" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-          {SKILL_CATEGORIES.map((cat) => (
-            <div
-              key={cat.title}
-              className="hud-panel p-6 rounded-2xl flex flex-col justify-between"
-            >
-              <div>
-                {/* Header */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                  <h3 className="text-base sm:text-lg font-bold text-white">
-                    {cat.title}
-                  </h3>
-                  <span className="text-xs font-mono text-emerald-400">
-                    {cat.skills.length} Skills
-                  </span>
-                </div>
+        {/* Editorial Index Rows */}
+        <div>
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.category}>
+              <div className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                <Reveal
+                  variant="left"
+                  distance={38}
+                  duration={0.85}
+                  className="lg:col-span-4 flex items-baseline gap-4"
+                >
+                  <span className="font-mono text-xs text-cobalt font-medium shrink-0">{group.index}</span>
+                  <div>
+                    <h3 className="text-xl sm:text-[1.4rem] font-semibold tracking-tight text-ink">
+                      {group.category}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-muted mt-1.5 max-w-xs">
+                      {group.summary}
+                    </p>
+                  </div>
+                </Reveal>
 
-                <p className="text-xs text-slate-400 mb-5 leading-relaxed">
-                  {cat.description}
-                </p>
-
-                {/* Skills List */}
-                <div className="space-y-3">
-                  {cat.skills.map((skill) => (
-                    <div
+                <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-5">
+                  {group.items.map((skill, sIdx) => (
+                    <Reveal
                       key={skill.name}
-                      className="p-2.5 rounded-xl bg-black/40 border border-white/5 hover:border-white/10 transition-colors"
+                      variant="up"
+                      delay={0.06 + sIdx * 0.065}
+                      distance={34}
+                      duration={0.78}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs sm:text-sm font-semibold text-slate-200">
-                          {skill.name}
-                        </span>
-                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                          skill.tier === 'Core Stack'
-                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold'
-                            : 'bg-white/5 text-slate-400 border border-white/10'
-                        }`}>
-                          {skill.tier}
-                        </span>
+                      <div className="pb-3 border-b border-line-light/70">
+                        <p className="text-[15px] font-medium text-ink">{skill.name}</p>
+                        {skill.context && (
+                          <p className="text-xs font-mono text-ink-subtle mt-1">
+                            {skill.context}
+                          </p>
+                        )}
                       </div>
-                      {skill.note && (
-                        <div className="text-[11px] text-slate-400 font-mono mt-1">
-                          {skill.note}
-                        </div>
-                      )}
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
+              <ScrollHairline className="bg-line-light" />
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

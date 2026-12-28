@@ -1,279 +1,203 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
-import { 
-  ArrowUpRight, 
-  FileText, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  Download, 
-  Terminal,
-  Cpu,
-  Trophy,
-  Server,
-  Layers
-} from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
 interface HeroSectionProps {
-  onOpenCvModal?: () => void;
+  onOpenCvModal: () => void;
 }
 
-const ROTATING_TITLES = [
-  'High-Throughput Backends',
-  'Cloud DevOps & CI/CD',
-  'Applied AI & Vector RAG',
-  'Full-Stack Architecture',
-  'Distributed Microservices',
-];
+const EASE = [0.16, 1, 0.36, 1] as const;
 
 export default function HeroSection({ onOpenCvModal }: HeroSectionProps) {
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
 
-  // Character-by-character typewriter and delete loop
-  useEffect(() => {
-    const fullText = ROTATING_TITLES[titleIndex];
-    const speed = isDeleting ? 25 : 60;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setCurrentText(fullText.substring(0, currentText.length + 1));
-        if (currentText.length + 1 === fullText.length) {
-          // Pause when word is completely typed
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        setCurrentText(fullText.substring(0, currentText.length - 1));
-        if (currentText.length === 0) {
-          // Move to next title when fully deleted
-          setIsDeleting(false);
-          setTitleIndex((prev) => (prev + 1) % ROTATING_TITLES.length);
-        }
-      }
-    }, speed);
-
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, titleIndex]);
+  // Noticeable continuous scroll-linked motion exiting the hero
+  const headlineY = useTransform(smooth, [0, 1], [0, -56]);
+  const portraitY = useTransform(smooth, [0, 1], [0, 108]);
+  const portraitScale = useTransform(smooth, [0, 1], [1, 0.92]);
+  const focusStripY = useTransform(smooth, [0, 1], [0, 28]);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-16 overflow-hidden" id="hero">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
-          {/* Left Column: Command & Dynamic Rotating Headline */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
-            {/* Live Availability Beacon */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium backdrop-blur-md mb-6 shadow-sm">
-              <span className="live-beacon" />
-              <span>Available for Software Engineering Roles • Immediate Joining</span>
-            </div>
+    <section
+      ref={sectionRef}
+      id="top"
+      className="relative bg-paper text-ink pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-20 overflow-x-clip"
+    >
+      {/* Subtle architectural vertical guide lines */}
+      <div
+        className="pointer-events-none absolute inset-0 editorial-grid-light max-w-[1440px] mx-auto"
+        aria-hidden="true"
+      />
 
-            {/* Main Headline with Character-by-Character Type & Delete Animation */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] min-h-[130px] sm:min-h-[145px] lg:min-h-[160px]">
-              Engineering <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text text-transparent">
-                {currentText}
-              </span>
-              <span className="inline-block w-1 h-8 sm:h-11 lg:h-12 bg-emerald-400 ml-1.5 animate-pulse align-middle" />
-            </h1>
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Top Metadata Ledger */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-line-light text-xs sm:text-[13px] font-mono uppercase tracking-[0.13em] text-ink-subtle"
+        >
+          <span>{PERSONAL_INFO.roleLine}</span>
+          <span>Malnad College of Engineering · Class of 2027 · CGPA 8.37/10</span>
+        </motion.div>
 
-            {/* Executive Subheadline (no stray dollar sign) */}
-            <p className="mt-4 text-base sm:text-lg text-slate-300 font-medium max-w-2xl leading-relaxed">
-              Architecting resilient full-stack systems, cloud CI/CD pipelines, and real-time AI retrieval ecosystems.
-            </p>
+        {/* Main Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 sm:pt-14 pb-12 sm:pb-16 items-end">
+          {/* Left Column: Headline + Narrative + CTAs */}
+          <motion.div
+            style={{ y: prefersReduced ? 0 : headlineY }}
+            className="lg:col-span-8 flex flex-col"
+          >
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: EASE }}
+              className="text-[clamp(2.65rem,5.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink"
+            >
+              {PERSONAL_INFO.headlineLead}{' '}
+              <span className="font-serif italic font-normal text-cobalt tracking-[-0.015em]">
+                {PERSONAL_INFO.headlineAccent}
+              </span>{' '}
+              {PERSONAL_INFO.headlineTail}
+            </motion.h1>
 
-            {/* Bio Paragraph: Professional high-contrast highlights instead of rainbow colors */}
-            <p className="mt-3 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-              Final-year Computer Science Engineer at <span className="text-white font-medium">Malnad College of Engineering</span> (CGPA: 8.37). Proven track record building asynchronous <span className="text-white font-medium">FastAPI</span> microservices, automated <span className="text-white font-medium">Docker & Kubernetes CI/CD</span> pipelines from an industry internship, and a <span className="text-white font-medium">1st-Place finish at NeuroNex hackathon</span> for a production RAG system.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+              className="mt-7 sm:mt-9 max-w-2xl text-base sm:text-[18px] leading-[1.7] text-ink-muted"
+            >
+              {PERSONAL_INFO.heroIntro}
+            </motion.p>
 
-            {/* Target Discipline Badges: Sleek monochromatic chips */}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider mr-1">Disciplines:</span>
-              {[
-                'Backend Architecture',
-                'Cloud DevOps (CI/CD)',
-                'RAG & Vector Search',
-                'Full-Stack Systems',
-              ].map((label) => (
-                <span
-                  key={label}
-                  className="px-2.5 py-1 rounded-md text-xs font-mono font-medium text-slate-300 bg-white/[0.04] border border-white/10 hover:border-emerald-500/40 hover:text-white transition-colors"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-
-            {/* Call to Action Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.16, ease: EASE }}
+              className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
+            >
               <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.25)] transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                href="#work"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-ink text-paper text-xs sm:text-[13px] font-mono uppercase tracking-[0.12em] hover:bg-cobalt transition-colors"
               >
-                <span>Explore Flagship Work</span>
-                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                <span>Explore Projects</span>
+                <ArrowDown className="w-4 h-4" />
               </a>
 
-              {onOpenCvModal ? (
-                <button
-                  onClick={onOpenCvModal}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-white/20 hover:text-white transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <FileText className="w-4 h-4 text-slate-400" />
-                  <span>Preview CV</span>
-                </button>
-              ) : (
-                <a
-                  href={PERSONAL_INFO.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-white/20 hover:text-white transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <FileText className="w-4 h-4 text-slate-400" />
-                  <span>Preview CV</span>
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={onOpenCvModal}
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-line-light bg-paper-soft text-ink text-xs sm:text-[13px] font-mono uppercase tracking-[0.12em] hover:border-ink transition-colors"
+              >
+                <FileText className="w-4 h-4 text-ink-muted" />
+                <span>View Resume</span>
+              </button>
 
               <a
-                href={PERSONAL_INFO.resumeUrl}
-                download
-                className="p-3.5 rounded-xl text-slate-400 hover:text-white bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-white/20 transition-colors"
-                title="Direct Download PDF Resume"
+                href="#contact"
+                className="inline-flex items-center gap-1.5 px-3 py-3 text-xs sm:text-[13px] font-mono uppercase tracking-[0.12em] text-ink hover:text-cobalt transition-colors link-underline"
               >
-                <Download className="w-4 h-4" />
+                <span>Get in Touch</span>
               </a>
-            </div>
+            </motion.div>
 
-            {/* Quick Connect Channels */}
-            <div className="mt-8 flex items-center gap-3">
+            {/* External Profile Links */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.24, ease: EASE }}
+              className="mt-8 pt-6 border-t border-line-light flex flex-wrap items-center gap-6 text-xs sm:text-[13px] font-mono uppercase tracking-[0.12em] text-ink-subtle"
+            >
               <a
                 href={PERSONAL_INFO.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-all transform hover:scale-105"
+                className="inline-flex items-center gap-1 text-ink-muted hover:text-ink transition-colors link-underline"
               >
-                <Github className="w-4 h-4" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3" />
               </a>
               <a
                 href={PERSONAL_INFO.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-all transform hover:scale-105"
+                className="inline-flex items-center gap-1 text-ink-muted hover:text-ink transition-colors link-underline"
               >
-                <Linkedin className="w-4 h-4" />
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3 h-3" />
               </a>
               <a
-                href={`mailto:${PERSONAL_INFO.email}`}
-                aria-label="Email Roshan"
-                className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-all transform hover:scale-105"
+                href={PERSONAL_INFO.socials.email}
+                className="inline-flex items-center gap-1 text-ink-muted hover:text-ink transition-colors link-underline"
               >
-                <Mail className="w-4 h-4" />
+                <span>{PERSONAL_INFO.email}</span>
               </a>
-            </div>
+            </motion.div>
+          </motion.div>
 
-          </div>
-
-          {/* Right Column: Mission Control / System HUD Dossier */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="w-full max-w-md bg-slate-900/60 backdrop-blur-xl p-6 sm:p-7 rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden">
-              
-              {/* HUD Header Bar */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08] text-xs font-mono">
-                <div className="flex items-center gap-2 text-slate-300">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="font-semibold tracking-wider">ENGINEERING DOSSIER</span>
-                </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  CI PASSING
-                </span>
+          {/* Right Column: Archival Portrait Frame with noticeable scroll-linked parallax + scale */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.14, ease: EASE }}
+            style={{
+              y: prefersReduced ? 0 : portraitY,
+              scale: prefersReduced ? 1 : portraitScale,
+              willChange: prefersReduced ? 'auto' : 'transform',
+            }}
+            className="lg:col-span-4 flex lg:justify-end"
+          >
+            <figure className="w-full max-w-[300px] sm:max-w-[340px] border border-line-light bg-white p-3">
+              <div className="relative aspect-[4/4.3] w-full bg-white overflow-hidden">
+                <Image
+                  src={PERSONAL_INFO.avatarUrl}
+                  alt="Portrait of Roshan Gowda RM"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 340px, 320px"
+                  className="object-cover object-top"
+                />
               </div>
-
-              {/* Portrait & Profile Info */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden bg-slate-950 border border-white/15 shadow-md shrink-0">
-                  <Image
-                    src={PERSONAL_INFO.avatarUrl}
-                    alt={PERSONAL_INFO.name}
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white leading-tight">
-                    {PERSONAL_INFO.name}
-                  </h3>
-                  <div className="text-xs font-mono text-slate-300 mt-1">
-                    B.E. Computer Science & Engineering
-                  </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    Malnad College of Engineering, Hassan
-                  </div>
-                  <div className="inline-flex items-center gap-2 mt-2 text-[11px] font-mono text-slate-300">
-                    <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10">CGPA: 8.37</span>
-                    <span className="text-slate-500">•</span>
-                    <span>Class of 2027</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Verified Telemetry Matrix */}
-              <div className="space-y-2 font-mono text-xs pt-1">
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between hover:bg-white/[0.04] transition-colors">
-                  <span className="text-slate-400 flex items-center gap-2">
-                    <Trophy className="w-3.5 h-3.5 text-slate-300" />
-                    <span>NeuroNex Hackathon</span>
-                  </span>
-                  <span className="text-emerald-400 font-semibold">1st Place Winner</span>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between hover:bg-white/[0.04] transition-colors">
-                  <span className="text-slate-400 flex items-center gap-2">
-                    <Server className="w-3.5 h-3.5 text-slate-300" />
-                    <span>DevOps Internship</span>
-                  </span>
-                  <span className="text-slate-200 font-semibold">Crystallize Tech</span>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between hover:bg-white/[0.04] transition-colors">
-                  <span className="text-slate-400 flex items-center gap-2">
-                    <Cpu className="w-3.5 h-3.5 text-slate-300" />
-                    <span>Core Stack</span>
-                  </span>
-                  <span className="text-slate-200 font-semibold">FastAPI • Docker • K8s</span>
-                </div>
-
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between hover:bg-white/[0.04] transition-colors">
-                  <span className="text-slate-400 flex items-center gap-2">
-                    <Layers className="w-3.5 h-3.5 text-slate-300" />
-                    <span>Applied AI</span>
-                  </span>
-                  <span className="text-slate-200 font-semibold">RAG • FAISS • Groq LPU</span>
-                </div>
-              </div>
-
-              {/* HUD Footer Status */}
-              <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>LOCATION: HASSAN / BLR</span>
-                <span className="text-emerald-400 flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  READY TO SHIP
-                </span>
-              </div>
-
-            </div>
-          </div>
-
+              <figcaption className="mt-3 pt-3 border-t border-line-light flex items-center justify-between gap-2 text-[11px] font-mono text-ink-subtle">
+                <span className="text-ink font-medium">{PERSONAL_INFO.shortName}</span>
+                <span>Hassan, IN</span>
+              </figcaption>
+            </figure>
+          </motion.div>
         </div>
+
+        {/* Bottom 4-Column Engineering Focus Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.26, ease: EASE }}
+          style={{ y: prefersReduced ? 0 : focusStripY }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-line-light divide-y sm:divide-y-0 sm:gap-y-6 lg:gap-y-0 sm:grid-rows-2 lg:grid-rows-1 pt-6 sm:pt-8"
+        >
+          {PERSONAL_INFO.focusAreas.map((area, idx) => (
+            <div
+              key={area.index}
+              className={`py-4 sm:py-0 sm:pr-6 ${
+                idx > 0 ? 'lg:border-l lg:border-line-light lg:pl-6' : ''
+              } ${idx === 1 || idx === 3 ? 'sm:border-l sm:border-line-light sm:pl-6' : ''}`}
+            >
+              <span className="text-xs font-mono text-ink-subtle">{area.index}</span>
+              <h2 className="text-[15px] font-semibold text-ink mt-1.5">{area.label}</h2>
+              <p className="text-[13px] font-mono text-ink-muted mt-1">{area.detail}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

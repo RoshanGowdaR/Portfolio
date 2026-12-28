@@ -1,225 +1,140 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, CheckCircle2, Award, Briefcase, GraduationCap, ExternalLink, FileText, Cloud, Trophy, BookOpen } from 'lucide-react';
-import SectionHeading from '@/components/ui/SectionHeading';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import { EXPERIENCES, CERTIFICATES, CertificateItem } from '@/data/portfolioData';
 import CertificateViewerModal from '@/components/ui/CertificateViewerModal';
-import { CERTIFICATES, EXPERIENCES, CertificateItem } from '@/data/portfolioData';
+import { Reveal, ScrollHairline, ScrollTimelineRail } from '@/components/ui/MotionPrimitives';
 
 export default function ExperienceSection() {
-  const exp = EXPERIENCES[0];
-  const [selectedCategory, setSelectedCategory] = useState<'All' | 'AWS' | 'Hackathons' | 'Research'>('All');
-  const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
+  const [viewerCert, setViewerCert] = useState<CertificateItem | null>(null);
 
-  const filteredCerts = selectedCategory === 'All'
-    ? CERTIFICATES
-    : CERTIFICATES.filter((c) => c.category === selectedCategory);
-
-  const categoryIcons = {
-    AWS: <Cloud className="w-3.5 h-3.5 text-slate-300" />,
-    Hackathons: <Trophy className="w-3.5 h-3.5 text-slate-300" />,
-    Research: <BookOpen className="w-3.5 h-3.5 text-slate-300" />,
+  const openInternshipCert = () => {
+    const match = CERTIFICATES.find((c) => c.id === 'crystallize-devops-internship');
+    if (match) setViewerCert(match);
   };
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeading
-          badge="Engineering Trajectory"
-          title="Industry, Academia &"
-          highlightText="Certifications"
-          subtitle="Hands-on DevOps internship containerizing microservices, combined with strong academic performance in Computer Science."
-        />
-
-        {/* Vertical Trajectory Timeline */}
-        <div className="max-w-4xl mx-auto mt-14 space-y-8 relative before:absolute before:inset-0 before:left-3.5 sm:before:left-6 before:w-0.5 before:bg-gradient-to-b before:from-emerald-500/60 before:via-white/10 before:to-transparent">
-          
-          {/* Timeline Node 1: Industry DevOps Internship */}
-          <div className="relative pl-10 sm:pl-16">
-            <div className="absolute left-1.5 sm:left-4 top-1.5 w-4 h-4 rounded-full bg-emerald-400 border-4 border-[#05070c] shadow-[0_0_10px_rgba(16,185,129,0.5)] z-10" />
-
-            <div className="hud-panel p-6 sm:p-8 rounded-2xl">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/10">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">
-                    {exp.role}
-                  </h3>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400" /> {exp.period}
-                </span>
-              </div>
-
-              <div className="text-sm font-mono text-slate-400 mb-4">
-                {exp.company} • {exp.location}
-              </div>
-
-              <p className="text-sm text-slate-300 leading-relaxed mb-4">
-                {exp.description}
+    <section
+      id="experience"
+      className="relative bg-paper-warm text-ink py-24 sm:py-32 border-t border-line-light overflow-x-clip"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+          <div>
+            <Reveal variant="left" distance={36} duration={0.75}>
+              <p className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.16em] text-cobalt font-medium mb-4">
+                04 — Experience
               </p>
-
-              {/* Impact Bullets */}
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
-                {exp.bullets.map((b, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Verified Impact Metrics */}
-              {exp.keyMetrics && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/[0.08] text-center font-mono">
-                  {exp.keyMetrics.map((m, idx) => (
-                    <div key={idx} className="text-xs text-slate-200 font-medium py-1.5 px-2 rounded-lg bg-white/[0.03]">
-                      ⚡ {m}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            </Reveal>
+            <Reveal variant="mask" delay={0.1} duration={0.95} distance={42}>
+              <h2 className="text-[clamp(2.25rem,4.6vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+                Work <span className="font-serif italic font-normal text-cobalt">history</span>
+              </h2>
+            </Reveal>
           </div>
-
-          {/* Timeline Node 2: University Education */}
-          <div className="relative pl-10 sm:pl-16">
-            <div className="absolute left-1.5 sm:left-4 top-1.5 w-4 h-4 rounded-full bg-slate-300 border-4 border-[#05070c] shadow-[0_0_10px_rgba(255,255,255,0.3)] z-10" />
-
-            <div className="hud-panel p-6 sm:p-8 rounded-2xl">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/10">
-                    <GraduationCap className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">
-                    B.E. in Computer Science & Engineering
-                  </h3>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400" /> 2023 – Expected 2027
-                </span>
-              </div>
-
-              <div className="text-sm font-mono text-slate-300 mb-4 flex flex-wrap items-center gap-2">
-                <span>Malnad College of Engineering, Hassan</span>
-                <span className="text-slate-600">•</span>
-                <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-white font-semibold">CGPA: 8.37</span>
-              </div>
-
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong className="text-slate-200">Core Coursework:</strong> Data Structures & Algorithms, Operating Systems, Computer Networks, Database Management Systems, Cloud Computing.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong className="text-slate-200">Hackathon Champion:</strong> Built StudyBuddy within 24h, winning 1st Place at NeuroNex 2026.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span><strong className="text-slate-200">Peer-Reviewed Author:</strong> Published research paper on ML placement matching algorithms in IJSREM journal.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
+          <Reveal variant="right" delay={0.18} distance={36} duration={0.85}>
+            <p className="max-w-sm text-base leading-relaxed text-ink-muted">
+              Verified internship experience sourced directly from resume and signed completion
+              certificate.
+            </p>
+          </Reveal>
         </div>
+        <ScrollHairline className="bg-line-light" />
 
-        {/* Separated Credentials Section */}
-        <div className="max-w-5xl mx-auto mt-20 pt-10 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold flex items-center gap-2">
-                <Award className="w-4 h-4 text-emerald-400" />
-                <span>Verified Credentials & Honors</span>
-              </div>
-              <h4 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                Certifications & Achievements
-              </h4>
-            </div>
+        {/* Experience Ledger with scroll-driven vertical timeline rail */}
+        <ScrollTimelineRail className="sm:pl-10 divide-y divide-line-light border-b border-line-light">
+          {EXPERIENCES.map((exp) => (
+            <article
+              key={`${exp.company}-${exp.period}`}
+              className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative"
+            >
+              {/* Timeline marker dot */}
+              <span
+                aria-hidden="true"
+                className="hidden sm:block absolute -left-[45px] top-16 w-2.5 h-2.5 bg-cobalt"
+              />
 
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2">
-              {(['All', 'AWS', 'Hackathons', 'Research'] as const).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
-                    selectedCategory === cat
-                      ? 'bg-white/15 text-white border border-white/25 font-medium shadow-sm'
-                      : 'bg-white/[0.03] text-slate-400 hover:text-white border border-white/[0.06]'
-                  }`}
-                >
-                  {cat === 'All' ? 'All (9)' : cat === 'AWS' ? 'AWS Cloud (4)' : cat === 'Hackathons' ? 'Hackathons (4)' : 'Research (1)'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Certificates Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredCerts.map((cert) => (
-              <div
-                key={cert.id}
-                className="hud-panel p-5 rounded-2xl flex flex-col justify-between hover:border-white/20 transition-all duration-200 group"
+              {/* Date & Company Meta */}
+              <Reveal
+                variant="left"
+                delay={0.08}
+                distance={42}
+                duration={0.88}
+                className="lg:col-span-4 space-y-2"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.04] text-slate-300">
-                      {categoryIcons[cert.category]}
-                      <span>{cert.badge}</span>
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-500">{cert.date}</span>
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+                  {exp.period}
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                  {exp.role}
+                </h3>
+                <p className="text-sm font-medium text-ink-muted">{exp.company}</p>
+                <p className="text-xs font-mono text-ink-subtle">{exp.location}</p>
+
+                {exp.certificateUrl && (
+                  <div className="pt-4">
+                    <button
+                      type="button"
+                      onClick={openInternshipCert}
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-line-light bg-paper text-xs font-mono uppercase tracking-[0.12em] text-ink hover:border-ink transition-colors"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-ink-muted" />
+                      <span>View Certificate</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-ink-muted" />
+                    </button>
                   </div>
+                )}
+              </Reveal>
 
-                  <h5 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2 mb-1.5">
-                    {cert.title}
-                  </h5>
+              {/* Responsibilities */}
+              <div className="lg:col-span-8 space-y-6">
+                <Reveal variant="right" delay={0.14} distance={40} duration={0.85}>
+                  <p className="text-base sm:text-lg leading-[1.65] text-ink">{exp.summary}</p>
+                </Reveal>
 
-                  <p className="text-[11px] text-slate-400 font-mono mb-2">
-                    {cert.issuer}
-                  </p>
+                <ul className="divide-y divide-line-light border-y border-line-light">
+                  {exp.responsibilities.map((item, idx) => (
+                    <Reveal
+                      key={idx}
+                      as="li"
+                      variant="up"
+                      delay={0.12 + idx * 0.1}
+                      distance={36}
+                      duration={0.8}
+                      className="py-4 flex items-baseline gap-4 text-[15px] sm:text-base leading-relaxed text-ink-muted"
+                    >
+                      <span className="font-mono text-xs text-cobalt font-medium shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span>{item}</span>
+                    </Reveal>
+                  ))}
+                </ul>
 
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4">
-                    {cert.description}
-                  </p>
-                </div>
-
-                {/* Inspect Certificate Action Button */}
-                <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                  <button
-                    onClick={() => setActiveCert(cert)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-emerald-400 transition-colors"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>View Certificate</span>
-                  </button>
-
-                  <a
-                    href={cert.fileUrl}
-                    download
-                    className="text-slate-500 hover:text-slate-300 transition-colors"
-                    title="Download"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+                <Reveal variant="up" delay={0.28} distance={28} duration={0.8}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-ink-subtle mr-2">
+                      Tools:
+                    </span>
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs font-mono px-2.5 py-1 border border-line-light bg-paper text-ink-muted"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
               </div>
-            ))}
-          </div>
-        </div>
-
+            </article>
+          ))}
+        </ScrollTimelineRail>
       </div>
 
-      {/* In-Browser Certificate Viewer Modal */}
-      <CertificateViewerModal
-        certificate={activeCert}
-        isOpen={Boolean(activeCert)}
-        onClose={() => setActiveCert(null)}
-      />
+      <CertificateViewerModal certificate={viewerCert} onClose={() => setViewerCert(null)} />
     </section>
   );
 }
