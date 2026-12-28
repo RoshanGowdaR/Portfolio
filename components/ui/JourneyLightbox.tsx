@@ -57,7 +57,7 @@ export default function JourneyLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-ink/92 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-ink/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
         >
           {/* Top Bar */}
           <div

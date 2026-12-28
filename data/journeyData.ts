@@ -172,7 +172,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   },
   {
     id: 'nudisetu-ongoing',
-    date: 'Nov 2026 — Present',
+    date: 'December 2026 – Present',
     periodLabel: 'Active Build',
     category: 'Ongoing',
     title: 'Engineering NudiSetu (ನುಡಿಸೇತು)',
